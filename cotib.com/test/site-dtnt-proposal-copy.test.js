@@ -18,7 +18,7 @@ const MARKETING_CONSENT = 'Also send me occasional emails about paid Do the Next
 const TAGLINE = 'No streak to lose. Nothing to catch up on. One small move that puts you back in today.';
 const BLURB =
   "Get a short coaching tip by email on getting unstuck, built for people who know what to do and still stall, or who stopped and can't get going again. Each tip names a stall you probably know, gives one technique and a line to paste into your AI chat, and ends with one small thing to do today.";
-const PAGE_TITLE = 'Do the Next Thing: Start with one small piece. | COTIB LLC';
+const PAGE_TITLE = 'Missed a few days? A 10-minute way back in | COTIB LLC';
 const PAGE_DESCRIPTION =
   "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today.";
 const SOCIAL_TITLE =
@@ -184,7 +184,7 @@ test('DTNT title, meta, og, and twitter tags use the approved headline and subhe
   assert.equal(content('meta[name="twitter:card"]'), 'summary_large_image');
   assert.equal(content('meta[name="twitter:title"]'), SOCIAL_TITLE);
   assert.equal(content('meta[name="twitter:description"]'), SOCIAL_DESCRIPTION);
-  assert.match(title, /Start with one small piece/);
+  assert.match(title, /Missed a few days\? A 10-minute way back in/);
   assert.match(description, /Missed a few days\? Here's a 10-minute way back in/);
   assert.match(description, /No streak to lose\. Nothing to catch up on/);
   assert.match(SOCIAL_TITLE, /Missed a few days\? Here's a 10-minute way back in/);

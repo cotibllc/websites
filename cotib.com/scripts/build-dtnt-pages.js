@@ -12,7 +12,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAC2VHJDJh24KBJBW'; // same widget as /contac
 
 const landing = page({
   analytics: true,
-  title: "Do the Next Thing: Start with one small piece. | COTIB LLC",
+  title: "Missed a few days? A 10-minute way back in | COTIB LLC",
   description: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today.",
   ogTitle: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. | COTIB LLC",
   ogDescription: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today. Each tip gives one technique and a line to paste into your AI chat.",
