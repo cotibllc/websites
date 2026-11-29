@@ -3,10 +3,12 @@
 //
 // Text source: Mac vault COTIB-LLC/Products/Do-the-Next-Thing/
 // 2026-11-17-DTNT-Email-Series-DRAFT-FOR-CHUCK.md, emails 1 to 3, approved by
-// Chuck 2026-11-17 6:57 PM ET as written. Prompts 1.1, 3.1 and 4.3 are
-// verbatim from the locked v0 list. The email greeting ("Hi [first name],")
-// is a mail merge field, so the emails and the archive leave it out and keep
-// the rest.
+// Chuck 2026-11-17 6:57 PM ET as written. Tip 1 was replaced on 2026-11-29
+// (Chuck, 4:12 PM ET: "Approve the restart copy and email, and swap in the
+// new blurb.") with line 3.4 "Lowest bar that counts." Tips 2 and 3 (prompts
+// 3.1 and 4.3) and the bonus tip are unchanged. The email greeting
+// ("Hi [first name],") is a mail merge field, so the emails and the archive
+// leave it out and keep the rest.
 //
 // TIMING (Chuck, 2026-11-19): tips go out relative to each person's confirmed
 // signup, not on calendar dates. delayDays is the number of days after the
@@ -24,17 +26,22 @@ const TIPS = [
   {
     number: 1,
     delayDays: 0,
-    slug: 'proposal-opening',
-    subject: 'The proposal opening you keep avoiding',
-    promptName: 'The first ugly version',
+    slug: 'lowest-bar-that-counts',
+    subject: "Missed a few days? Here's the way back in",
+    // Public tips page title. Different from the subject on purpose (Chuck, 2026-11-29).
+    archiveTitle: 'The lowest bar that counts',
+    preview: 'No streak to lose. One 10-minute move.',
+    promptName: 'The lowest bar that counts',
     blocks: [
-      ['p', `You have a proposal to write. You open the doc, look at the blank first paragraph, and close it again. The opening feels like it has to be good, so it stays empty.`],
-      ['p', `**The technique:** start with an ugly first version. A blank page can't be fixed, but a rough one can. So don't ask yourself to write the opening. Ask for one small move that leaves something rough on the page.`],
-      ['p', `**The prompt.** Paste this into your AI chat and swap [the thing] for what you're avoiding:`],
-      ['code', `I need to start [the thing] and I haven't begun. Give me ONE move I can finish in under 10 minutes that leaves a rough first piece on the page or screen. No research, no setup, no tools to install. Tell me exactly what to type or make first, and what "done" looks like. One sentence of instruction, one sentence of done. Nothing else.`],
-      ['p', `**Example (illustrative, not a customer result).** You type "the opening of a consulting proposal." A reply might be: "Open your proposal draft and write two rough sentences: the client's problem and the outcome they asked for. Done means both sentences are saved at the top of the draft." Your reply will vary.`],
+      ['p', `You were doing the thing. Then a few days went by, maybe a week. Now it feels like you have to catch up before you're allowed to start again, so you don't start.`],
+      ['p', `You don't have to catch up. There's no streak here to lose, and nobody is counting the days but you.`],
+      ['p', `**The technique:** lower the bar. Your first day back doesn't have to be a good day. It just has to count. Pick the smallest piece of real work you'd still call progress, and do only that.`],
+      ['p', `**The line to paste.** Put this into ChatGPT, Claude, Gemini, or any AI chat app and fill in the brackets:`],
+      ['code', `I'm back on [the thing] after [gap] and I don't feel ready. Give me the lowest-bar version of today's work that still counts as real progress, doable in under 10 minutes. Tell me the move and the one thing I'll have when it's done.`],
+      ['p', `**Example (illustrative, not a customer result).** You fill in "my portfolio site" and "two weeks." A reply might be: "Open the About page and rewrite its first sentence. Done means the new sentence is saved, even if it's rough." Your reply will vary.`],
       ['p', `If you get more than one move back, answer: "Too big. Smaller. One move, under 10 minutes, no research."`],
-      ['p', `**Today:** start a 10-minute timer, do the one move, and stop when it ends. Rough is the goal.`],
+      ['p', `**Today:** start a 10-minute timer, do the one move, and stop when it ends. That's day one. It counts.`],
+      ['p', `If you drift again, come back to this email. Same line, same 10 minutes.`],
       ['p', `Chuck`],
     ],
   },

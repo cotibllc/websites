@@ -799,15 +799,24 @@ const unsubscribeVia = (email, { oneClick = false } = {}) => {
 
 test('tips: the three approved emails are the text on file, unchanged', () => {
   const crypto = require('crypto');
-  assert.deepEqual(tipsData.TIPS.slice(0, 3).map((t) => t.subject), ['The proposal opening you keep avoiding', 'The follow-up you skipped', 'Close the tabs, pick one']);
+  const hash = (arr) => crypto.createHash('sha256').update(JSON.stringify(arr.map((t) => [t.subject, t.blocks]))).digest('hex');
+  assert.deepEqual(tipsData.TIPS.slice(0, 3).map((t) => t.subject), ["Missed a few days? Here's the way back in", 'The follow-up you skipped', 'Close the tabs, pick one']);
+  assert.equal(tipsData.TIPS[0].archiveTitle, 'The lowest bar that counts');
+  assert.equal(tipsData.TIPS[0].preview, 'No streak to lose. One 10-minute move.');
+  // Tip 1 subject+body approved 2026-11-29. Tips 2 and 3 remain the 2026-11-17 text.
   assert.equal(
-    crypto.createHash('sha256').update(JSON.stringify(tipsData.TIPS.slice(0, 3).map((t) => [t.subject, t.blocks]))).digest('hex'),
-    '31b888430cc8fab0ede4bb7d913671eec4a3767dacf74e667021ce673dc1048c',
-    'tip text changed: it must match the version Chuck approved on 2026-11-17 (update this hash only with his OK)',
+    hash(tipsData.TIPS.slice(1, 3)),
+    'c404805beeb3402413de98a6a5073603701f4d8ac608c5192fd9edf4af7d6a0b',
+    'Tips 2 and 3 text changed: they must still match the version Chuck approved on 2026-11-17',
   );
-  // Each prompt is verbatim from the locked v0 list: 1.1, 3.1, 4.3.
+  assert.equal(
+    hash(tipsData.TIPS.slice(0, 3)),
+    'b6dcfb6bfab68827711b23170dbb9ef28d32cf366fe0cb0f8bacfddf64c0b734',
+    'tip text changed: Tip 1 must match the restart email Chuck approved on 2026-11-29; Tips 2 and 3 must stay the 2026-11-17 text (update this hash only with his OK)',
+  );
+  // Tip 1 is line 3.4; Tips 2 and 3 stay 3.1 and 4.3 from the locked v0 list.
   const prompts = tipsData.TIPS.map((t) => t.blocks.find((b) => b[0] === 'code')[1]);
-  assert.match(prompts[0], /^I need to start \[the thing\] and I haven't begun\. Give me ONE move/);
+  assert.match(prompts[0], /^I'm back on \[the thing\] after \[gap\] and I don't feel ready\. Give me the lowest-bar version/);
   assert.match(prompts[1], /^I skipped \[the thing\] for \[how long\]\. Don't give me a catch-up plan\./);
   assert.match(prompts[2], /^I've been researching \[the decision\] instead of making it\./);
 });
@@ -1034,7 +1043,8 @@ test('tips: the emails carry the approved tip text word for word, say where the 
   });
   assert.match(tipEmail(1).text, /^You're on the list\. This is Tip 1 of 3\. Tip 2 arrives 3 days from now, Tip 3 arrives on day 7, and a bonus tip follows around day 14\./);
   assert.match(tipEmail(1).html, /<strong>The technique:<\/strong>/);
-  assert.match(tipEmail(1).html, /<pre [^>]*>I need to start \[the thing\]/);
+  assert.match(tipEmail(1).html, /<span style="display:none[^>]*>No streak to lose. One 10-minute move.<\/span>/, 'Tip 1 preview text');
+  assert.match(tipEmail(1).html, /<pre [^>]*>I(?:'|&#39;)m back on \[the thing\] after \[gap\]/);
   assert.match(tipEmail(2).text, /^Tip 2 of 3\. Tip 3 arrives in 4 days\./);
   assert.match(tipEmail(3).text, /^Tip 3 of 3\. A bonus tip follows around day 14\./);
   assert.doesNotMatch(tipEmail(3).text, /the last one/);
@@ -1060,7 +1070,7 @@ test('tips: the public page lists only the tip titles and when each arrives, nev
   assert.equal(doc.querySelector('h1').textContent, 'The tips');
   assert.equal(doc.querySelectorAll('article.tip').length, 4);
   assert.deepEqual([...doc.querySelectorAll('.tip-meta')].map((m) => m.textContent), ['Tip 1Arrives when you confirm', 'Tip 2Arrives on day 3', 'Tip 3Arrives on day 7', 'Bonus tipArrives on day 14']);
-  assert.deepEqual([...doc.querySelectorAll('article.tip h2')].map((h) => h.textContent), ['The proposal opening you keep avoiding', 'The follow-up you skipped', 'Close the tabs, pick one', 'Name the goal, not the step']);
+  assert.deepEqual([...doc.querySelectorAll('article.tip h2')].map((h) => h.textContent), ['The lowest bar that counts', 'The follow-up you skipped', 'Close the tabs, pick one', 'Name the goal, not the step']);
   assert.doesNotMatch(html, /Tip 4|Lauren|poteto/, 'the bonus tip is never "Tip 4", and the credit is in the email only');
   // Each article holds only its label and title.
   for (const art of doc.querySelectorAll('article.tip')) {
@@ -1076,7 +1086,7 @@ test('tips: the public page lists only the tip titles and when each arrives, nev
       assert.ok(!html.includes(bare(text).slice(0, 40)), `Tip ${t.number} opening is on the public page: ${text.slice(0, 40)}`);
     }
   }
-  assert.doesNotMatch(html, /I need to start \[the thing\]|I skipped \[the thing\]|I've been researching|The technique:|Today:|class="tip-prompt"|<pre/);
+  assert.doesNotMatch(html, /I need to start \[the thing\]|I'm back on \[the thing\]|I skipped \[the thing\]|I've been researching|The technique:|Today:|class="tip-prompt"|<pre/);
   assert.match(doc.querySelector('.tips-head').textContent, /The tips come by email: Tip 1 when you confirm your signup, Tip 2 on day 3 and Tip 3 on day 7, with a bonus tip around day 14\. Here are the titles\./);
   assert.doesNotMatch(html, /hasn't gone out yet|Sent (January|February|March|April|May|June|July|August|September|October|November|December)/);
   assert.doesNotMatch(html, DASHES);

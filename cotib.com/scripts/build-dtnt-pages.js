@@ -13,9 +13,9 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAC2VHJDJh24KBJBW'; // same widget as /contac
 const landing = page({
   analytics: true,
   title: "Do the Next Thing: Start with one small piece. | COTIB LLC",
-  description: "Do the Next Thing: A proposal draft waiting for you? Start with one small piece. Short coaching tips for the one small piece you keep putting off.",
-  ogTitle: "Do the Next Thing: A proposal draft waiting for you? Start with one small piece. | COTIB LLC",
-  ogDescription: "Do the Next Thing: A proposal draft waiting for you? Start with one small piece. Short coaching tips for the one small piece you keep putting off. Each tip gives one technique and a line to paste into your AI chat.",
+  description: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today.",
+  ogTitle: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. | COTIB LLC",
+  ogDescription: "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today. Each tip gives one technique and a line to paste into your AI chat.",
   twitter: true,
   canonical: 'https://www.cotib.com/do-the-next-thing',
   headExtra: `
@@ -30,25 +30,25 @@ const landing = page({
         <div>
           <p class="eyebrow">a COTIB LLC product</p>
           <h1 id="title">Do the Next Thing</h1>
-          <p class="sub">A proposal draft waiting for you? Start with one small piece.</p>
-          <p class="lead">Short coaching tips for the one small piece you keep putting off.</p>
+          <p class="sub">Missed a few days? Here's a 10-minute way back in.</p>
+          <p class="lead">No streak to lose. Nothing to catch up on. One small move that puts you back in today.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#free">Email me the free coaching tips</a>
+            <a class="btn btn-primary" href="#free">Send me the way back in (free)</a>
           </div>
           <p class="hero-note">Free AI chat accounts work. Confirm your email to start. The form below explains exactly what we will send.</p>
         </div>
 
         <figure class="hero-figure">
           <article class="paper sheet" aria-label="The line inside tip 1">
-            <div class="sheet-meta"><span>Tip 1: START</span><span class="sheet-tag">The line inside</span></div>
-            <h2>The first ugly version</h2>
-            <p class="prompt">I need to start <span class="bracket">[the thing]</span> and I haven't begun. Give me ONE move I can finish in under 10 minutes that leaves a rough first piece on the page or screen. No research, no setup, no tools to install. Tell me exactly what to type or make first, and what "done" looks like. One sentence of instruction, one sentence of done. Nothing else.</p>
+            <div class="sheet-meta"><span>Tip 1: RESTART</span><span class="sheet-tag">The line inside</span></div>
+            <h2>The lowest bar that counts</h2>
+            <p class="prompt">I'm back on <span class="bracket">[the thing]</span> after <span class="bracket">[gap]</span> and I don't feel ready. Give me the lowest-bar version of today's work that still counts as real progress, doable in under 10 minutes. Tell me the move and the one thing I'll have when it's done.</p>
           </article>
           <div class="timer-rule" aria-hidden="true">
             <div class="bar"></div>
             <div class="labels"><span>0</span><span>10 min</span></div>
           </div>
-          <figcaption class="sr-only">The line inside tip 1, The first ugly version, shown in full above a ten-minute scale.</figcaption>
+          <figcaption class="sr-only">The line inside tip 1, The lowest bar that counts, shown in full above a ten-minute scale.</figcaption>
         </figure>
       </div>
     </section>
@@ -58,8 +58,8 @@ const landing = page({
       <div class="wrap">
         <h2 class="example-label" id="example-label">Example (illustrative, not a customer result)</h2>
         <div class="ticks" aria-hidden="true"></div>
-        <p class="example-task">I need to start the opening of a consulting proposal and haven't begun.</p>
-        <p class="example-response">Open your proposal draft and write two rough sentences: the client's problem and the outcome they asked for. Done means those sentences are saved at the top of the draft.</p>
+        <p class="example-task">I'm back on my portfolio site after two weeks and I don't feel ready.</p>
+        <p class="example-response">Open the About page and rewrite its first sentence. Done means the new sentence is saved, even if it's rough.</p>
         <p>Each tip also gives you a way to narrow the AI's response if it comes back too big, so you can focus on taking the smaller step.</p>
       </div>
     </section>
@@ -68,9 +68,9 @@ const landing = page({
     <section class="free" id="free" aria-labelledby="free-title">
       <div class="wrap free-grid">
         <div class="section-head">
-          <h2 id="free-title">Get the free coaching tips</h2>
+          <h2 id="free-title">Start with the way back in</h2>
           <div class="ticks" aria-hidden="true"></div>
-          <p>Get a short coaching tip by email on getting unstuck, built for solo consultants and technical operators with a side offer to move forward. Each tip names a stall you probably know, gives one technique and a line to paste into your AI chat, and ends with one small thing to do today.</p>
+          <p>Get a short coaching tip by email on getting unstuck, built for people who know what to do and still stall, or who stopped and can't get going again. Each tip names a stall you probably know, gives one technique and a line to paste into your AI chat, and ends with one small thing to do today.</p>
           <p class="tips-link">Already signed up? <a href="/do-the-next-thing/tips">See the tip titles.</a></p>
         </div>
 
@@ -156,7 +156,7 @@ const landing = page({
           <div class="index-row rev2" role="listitem"><span class="n">04</span><h3>DECIDE</h3><p class="when">You're stuck between options and researching instead.</p></div>
           <div class="index-row rev2" role="listitem"><span class="n">05</span><h3>SHIP</h3><p class="when">It's almost done and you keep polishing.</p></div>
         </div>
-        <p class="by-name">The first three tips: <b>The proposal opening you keep avoiding.</b> <b>The follow-up you skipped.</b> <b>Close the tabs, pick one.</b> They cover starting, restarting after a skip, and deciding. <a href="/do-the-next-thing/tips">See the tip titles.</a></p>
+        <p class="by-name">The first three tips: <b>The lowest bar that counts.</b> <b>The follow-up you skipped.</b> <b>Close the tabs, pick one.</b> They cover coming back after a gap, the message you put off, and deciding. <a href="/do-the-next-thing/tips">See the tip titles.</a></p>
       </div>
     </section>
 
@@ -254,7 +254,7 @@ const landing = page({
     <section class="close" aria-label="Closing">
       <div class="wrap">
         <p class="last">The tabs will still be there tomorrow. What you do with the next 10&nbsp;minutes is yours.</p>
-        <a class="btn btn-quiet" href="#free">Email me the free coaching tips</a>
+        <a class="btn btn-quiet" href="#free">Send me the way back in (free)</a>
 
         <div class="fineprint">
           <h2>Fine print</h2>
