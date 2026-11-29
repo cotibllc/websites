@@ -94,7 +94,7 @@ function tipEmail({ tip, unsubscribeUrl }) {
   const body = tip.blocks.map(([kind, t]) => (kind === 'code'
     ? `<pre style="${CODE}">${esc(t)}</pre>`
     : `<p style="${P}">${inline(t)}</p>`)).join('\n');
-  const preheader = tip.bonus ? tip.subject : `Tip ${tip.number} of 3: ${tip.subject}`;
+  const preheader = tip.preview || (tip.bonus ? tip.subject : `Tip ${tip.number} of 3: ${tip.subject}`);
   const creditHtml = tip.credit ? `\n<p style="${P}font-size:13px;color:#475569;">${esc(tip.credit.text)}<a href="${esc(tip.credit.url)}" style="color:#2563eb;word-break:break-all;">${esc(tip.credit.url)}</a></p>` : '';
   const creditText = tip.credit ? `\n\n${tip.credit.text}${tip.credit.url}` : '';
   const html = shell(preheader, `

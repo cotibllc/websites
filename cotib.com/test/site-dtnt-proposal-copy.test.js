@@ -1,7 +1,8 @@
-// Locks the approved Astra proposal-test copy (Chuck, cards t1531s6956, t1531s6959, and t1532u).
-// Updated Nov 17 for the email-series reposition and consent Option B (Chuck, t1630u, t1631s7334):
-// the hero lead, hero note, CTA, signup copy, FAQ, consent boxes and meta descriptions changed; prices, the form
-// action, Turnstile, UTM fields, the example and the headline did not.
+// Locks the approved DTNT landing copy. Last updated Nov 29, 2026 (Chuck, 4:12 PM ET:
+// "Approve the restart copy and email, and swap in the new blurb.") for the restart-angle
+// entry: hero, subhead, CTAs, Tip 1 card, example, form heading, first-three-tips line,
+// and form blurb. Consent boxes, privacy, drip timing, Tips 2 and 3, the bonus, and the
+// paid section stay as approved earlier (Astra cards; Nov 17 email-series and Option B).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -14,16 +15,16 @@ const HUB = path.join(__dirname, '..', '..', 'cotib.link', 'index.html');
 const VENTURES = path.join(__dirname, '..', 'www', 'ventures.html');
 const CONSENT = 'Email me the free Do the Next Thing coaching tips, one short email at a time. I can unsubscribe any time.';
 const MARKETING_CONSENT = 'Also send me occasional emails about paid Do the Next Thing products.';
-const TAGLINE = 'Short coaching tips for the one small piece you keep putting off.';
+const TAGLINE = 'No streak to lose. Nothing to catch up on. One small move that puts you back in today.';
 const BLURB =
-  'Get a short coaching tip by email on getting unstuck, built for solo consultants and technical operators with a side offer to move forward. Each tip names a stall you probably know, gives one technique and a line to paste into your AI chat, and ends with one small thing to do today.';
-const PAGE_TITLE = 'Do the Next Thing: Start with one small piece. | COTIB LLC';
+  "Get a short coaching tip by email on getting unstuck, built for people who know what to do and still stall, or who stopped and can't get going again. Each tip names a stall you probably know, gives one technique and a line to paste into your AI chat, and ends with one small thing to do today.";
+const PAGE_TITLE = 'Missed a few days? A 10-minute way back in | COTIB LLC';
 const PAGE_DESCRIPTION =
-  'Do the Next Thing: A proposal draft waiting for you? Start with one small piece. Short coaching tips for the one small piece you keep putting off.';
+  "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today.";
 const SOCIAL_TITLE =
-  'Do the Next Thing: A proposal draft waiting for you? Start with one small piece. | COTIB LLC';
+  "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. | COTIB LLC";
 const SOCIAL_DESCRIPTION =
-  'Do the Next Thing: A proposal draft waiting for you? Start with one small piece. Short coaching tips for the one small piece you keep putting off. Each tip gives one technique and a line to paste into your AI chat.';
+  "Do the Next Thing: Missed a few days? Here's a 10-minute way back in. No streak to lose. Nothing to catch up on. One small move that puts you back in today. Each tip gives one technique and a line to paste into your AI chat.";
 
 function load(file) {
   return fs.readFileSync(file, 'utf8');
@@ -36,14 +37,14 @@ test('DTNT page uses the approved hero, example, and heading A, and leaves the f
   assert.equal(doc.querySelector('#title').textContent.trim(), 'Do the Next Thing');
   assert.equal(
     doc.querySelector('.hero .sub').textContent.trim(),
-    'A proposal draft waiting for you? Start with one small piece.',
+    "Missed a few days? Here's a 10-minute way back in.",
   );
   assert.equal(
     doc.querySelector('.hero .lead').textContent.trim(),
     TAGLINE,
   );
   const heroCta = doc.querySelector('.hero-actions a.btn-primary');
-  assert.equal(heroCta.textContent.trim(), 'Email me the free coaching tips');
+  assert.equal(heroCta.textContent.trim(), 'Send me the way back in (free)');
   assert.equal(heroCta.getAttribute('href'), '#free');
   assert.equal(
     doc.querySelector('.hero-note').textContent.trim(),
@@ -58,11 +59,11 @@ test('DTNT page uses the approved hero, example, and heading A, and leaves the f
   );
   assert.equal(
     doc.querySelector('.example-task').textContent.trim(),
-    "I need to start the opening of a consulting proposal and haven't begun.",
+    "I'm back on my portfolio site after two weeks and I don't feel ready.",
   );
   assert.equal(
     doc.querySelector('.example-response').textContent.trim(),
-    "Open your proposal draft and write two rough sentences: the client's problem and the outcome they asked for. Done means those sentences are saved at the top of the draft.",
+    "Open the About page and rewrite its first sentence. Done means the new sentence is saved, even if it's rough.",
   );
   assert.match(
     example.textContent,
@@ -83,7 +84,7 @@ test('DTNT page uses the approved hero, example, and heading A, and leaves the f
     'example comes before the signup form',
   );
 
-  assert.equal(doc.querySelector('#free-title').textContent.trim(), 'Get the free coaching tips');
+  assert.equal(doc.querySelector('#free-title').textContent.trim(), 'Start with the way back in');
   assert.equal(
     doc.querySelector('#free .section-head p').textContent.trim(),
     BLURB,
@@ -116,7 +117,7 @@ test('DTNT page uses the approved hero, example, and heading A, and leaves the f
   assert.doesNotMatch(html, /stripe\.com|buy\.|checkout|Get the Pack/i);
 
   const footerCta = doc.querySelector('section.close a.btn-quiet');
-  assert.equal(footerCta.textContent.trim(), 'Email me the free coaching tips');
+  assert.equal(footerCta.textContent.trim(), 'Send me the way back in (free)');
   assert.equal(footerCta.getAttribute('href'), '#free');
 });
 
@@ -128,8 +129,12 @@ test('the leftover prompt-pack sections now describe coaching tips, and the paid
   // Hero sample card: the prompt is the tool inside tip 1, not a numbered pack item.
   const card = doc.querySelector('.hero-figure article.sheet');
   assert.equal(card.getAttribute('aria-label'), 'The line inside tip 1');
-  assert.deepEqual([...card.querySelectorAll('.sheet-meta span')].map((n) => n.textContent), ['Tip 1: START', 'The line inside']);
-  assert.equal(card.querySelector('h2').textContent, 'The first ugly version');
+  assert.deepEqual([...card.querySelectorAll('.sheet-meta span')].map((n) => n.textContent), ['Tip 1: RESTART', 'The line inside']);
+  assert.equal(card.querySelector('h2').textContent, 'The lowest bar that counts');
+  assert.equal(
+    card.querySelector('p.prompt').textContent.trim(),
+    "I'm back on [the thing] after [gap] and I don't feel ready. Give me the lowest-bar version of today's work that still counts as real progress, doable in under 10 minutes. Tell me the move and the one thing I'll have when it's done.",
+  );
   assert.ok(!card.querySelector('.num'), 'no 1.1 prompt number');
 
   assert.match(text('section[aria-label="What it is"] .story'), /^You already know the step\. What's missing is a move small enough .* Do the Next Thing is a short coaching tip for that moment\. .* Each tip names the stall and gives you one technique\. The line inside is the tool: paste it into ChatGPT/);
@@ -139,7 +144,7 @@ test('the leftover prompt-pack sections now describe coaching tips, and the paid
     ['Read the tip.', 'Paste the line into any AI chat app and swap the [brackets] for your own words.', 'Start a 10-minute timer and do the one move it gives you.']);
   assert.equal(text('#inside'), 'Five kinds of stall');
   assert.deepEqual([...doc.querySelectorAll('.index-row h3')].map((h) => h.textContent), ['START', 'CONTINUE', 'RESTART AFTER A SKIP', 'DECIDE', 'SHIP']);
-  assert.match(text('.by-name'), /^The first three tips: The proposal opening you keep avoiding\. The follow-up you skipped\. Close the tabs, pick one\./);
+  assert.match(text('.by-name'), /^The first three tips: The lowest bar that counts\. The follow-up you skipped\. Close the tabs, pick one\. They cover coming back after a gap, the message you put off, and deciding\./);
   assert.equal(doc.querySelector('.by-name a').getAttribute('href'), '/do-the-next-thing/tips');
   assert.equal(text('.faq details:nth-of-type(4) summary'), 'How do the tips arrive?');
   assert.match(text('.faq details:nth-of-type(4) p'), /^As short emails, timed from the day you confirm your signup: Tip 1 right away, Tip 2 on day 3 and Tip 3 on day 7, with a bonus tip around day 14\./);
@@ -179,10 +184,10 @@ test('DTNT title, meta, og, and twitter tags use the approved headline and subhe
   assert.equal(content('meta[name="twitter:card"]'), 'summary_large_image');
   assert.equal(content('meta[name="twitter:title"]'), SOCIAL_TITLE);
   assert.equal(content('meta[name="twitter:description"]'), SOCIAL_DESCRIPTION);
-  assert.match(title, /Start with one small piece/);
-  assert.match(description, /A proposal draft waiting for you\? Start with one small piece/);
-  assert.match(description, /Short coaching tips for the one small piece you keep putting off/);
-  assert.match(SOCIAL_TITLE, /A proposal draft waiting for you\? Start with one small piece/);
+  assert.match(title, /Missed a few days\? A 10-minute way back in/);
+  assert.match(description, /Missed a few days\? Here's a 10-minute way back in/);
+  assert.match(description, /No streak to lose\. Nothing to catch up on/);
+  assert.match(SOCIAL_TITLE, /Missed a few days\? Here's a 10-minute way back in/);
   assert.match(SOCIAL_DESCRIPTION, /a line to paste into your AI chat/);
 });
 
@@ -204,10 +209,10 @@ test('/ventures uses the approved DTNT headline and the coaching-tips blurb, and
 test('the DTNT build script carries the same approved copy as the committed page', () => {
   const script = load(BUILD);
   for (const snippet of [
-    'A proposal draft waiting for you? Start with one small piece.',
-    'Email me the free coaching tips',
+    "Missed a few days? Here's a 10-minute way back in.",
+    'Send me the way back in (free)',
     'Example (illustrative, not a customer result)',
-    'Get the free coaching tips',
+    'Start with the way back in',
     BLURB,
     TAGLINE,
     'Send me the free tips',
