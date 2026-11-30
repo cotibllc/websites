@@ -15,6 +15,15 @@ export interface FieldMemoEntry {
 
 export const fieldMemos: FieldMemoEntry[] = [
   {
+    videoId: "-9mfkrSR3VU",
+    slug: "feedback-window",
+    fmCode: "FM-06",
+    status: "FILED",
+    title: "360 Feedback Window · Now Open | Synergy Corp Field Memo",
+    rub: "Ten comments. Every one of them said consistent. I marked it helpful.",
+    published: "2026-11-30T00:00:00.000Z",
+  },
+  {
     videoId: "5WD-SkEUtEY",
     slug: "holiday-blackout",
     fmCode: "FM-05",
