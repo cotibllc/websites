@@ -44,11 +44,12 @@ const RC_DISCLOSURE =
 
 function rcFooterHtml(token) {
   const postal = `COTIB Adventures LLC, ${site.brand.mailingAddress}`;
+  // 12px #666 on white is 5.74:1, which meets WCAG AA (4.5:1). #777 was 4.48:1.
   return `
   <hr style="margin: 32px 0 16px; border: none; border-top: 1px solid #eee;">
   <p style="font-size: 13px; color: #555; margin: 0 0 4px;">${escapeHtml(RC_DISCLOSURE)}</p>
-  <p style="font-size: 12px; color: #777; margin: 0 0 4px;">${escapeHtml(postal)}</p>
-  <p style="font-size: 12px; color: #777; margin: 0;">Rather not get these follow-up emails? <a href="${unsubscribeUrl(token)}" style="color: #555; text-decoration: underline;">Unsubscribe here</a>, or just reply "unsubscribe" and I'll take you off the list.</p>`;
+  <p style="font-size: 12px; color: #666; margin: 0 0 4px;">${escapeHtml(postal)}</p>
+  <p style="font-size: 12px; color: #666; margin: 0;">Rather not get these follow-up emails? <a href="${unsubscribeUrl(token)}" style="color: #555; text-decoration: underline;">Unsubscribe here</a>, or just reply "unsubscribe" and I'll take you off the list.</p>`;
 }
 
 // RFC 2369 and RFC 8058 one-click unsubscribe headers for Resend.

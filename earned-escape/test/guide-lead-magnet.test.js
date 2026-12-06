@@ -152,3 +152,10 @@ test('GET /guide shows the locked subhead, 5-page line, and meta', async () => {
     /Earned Escape is operated by COTIB Adventures LLC and is an affiliate of Castle Dreams Travel through Charles Betancourt, Independent Advisor\./,
   );
 });
+
+test('RC footer address and unsubscribe use #666 or darker, not #777', () => {
+  for (const [name, html] of Object.entries(rendered)) {
+    assert.doesNotMatch(html, /font-size: 12px; color: #777/, name);
+    assert.match(html, /font-size: 12px; color: #666/, name);
+  }
+});
