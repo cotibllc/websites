@@ -19,6 +19,12 @@ const FROM_EMAIL = 'Chuck Betancourt <cbetancourt@castledreamstravel.com>';
 // Chuck 2026-10-26: only booking emails must come from castledreamstravel.com).
 // Replies still go to Chuck's Castle Dreams inbox.
 const GUIDE_FROM_EMAIL = 'Chuck Betancourt <guide@earnedescape.agency>';
+// The three RC lead-magnet emails (delivery, day 3, day 7) send from hello@.
+// Chuck locked this Dec 6, 2026. Do not merge until hello@earnedescape.agency
+// exists and the earnedescape.agency domain is verified with Resend.
+// China, quiz, and internal notify stay on GUIDE_FROM_EMAIL. This is a
+// code constant, not an env var.
+const RC_GUIDE_FROM_EMAIL = 'Chuck Betancourt <hello@earnedescape.agency>';
 
 // The Resend SDK reports a rejected send (unverified domain, bad key, and so
 // on) in its return value instead of throwing, so check it explicitly.
@@ -236,7 +242,7 @@ router.get('/guide', (req, res) => {
     guide,
     bodyClass: 'dest-page guide-page',
     title: '5 Mistakes First-Time Cruisers Make | Earned Escape',
-    description: 'Get the free guide on how to avoid the hidden failure points that ruin family vacations.',
+    description: 'Get the free guide to the five mistakes first-time cruisers make, and how to avoid them.',
     canonical: '/guide',
     ogImage: '/images/photos/guide-cover.png',
   });
@@ -339,6 +345,9 @@ router.post('/api/guide', async (req, res) => {
       html: notifyHtml,
     });
 
+    // RC lead-magnet emails use hello@; other guides keep GUIDE_FROM_EMAIL.
+    const leadFrom = guide.id === 'rc' ? RC_GUIDE_FROM_EMAIL : GUIDE_FROM_EMAIL;
+
     // 2. Schedule the follow-ups (day 7 first, then day 3) so each later
     // email's unsubscribe token can carry the IDs still pending after it.
     // Scheduling failures never block the guide delivery.
@@ -352,7 +361,7 @@ router.post('/api/guide', async (req, res) => {
 
         const t7 = createToken({ email: leadEmail, guideType: guide.id });
         const r7 = await resend.emails.send({
-          from: GUIDE_FROM_EMAIL,
+          from: leadFrom,
           replyTo: TO_EMAIL,
           to: leadEmail,
           subject: templates.day7.subject,
@@ -365,7 +374,7 @@ router.post('/api/guide', async (req, res) => {
 
         const t3 = createToken({ email: leadEmail, guideType: guide.id, scheduledIds: [scheduled.day7] });
         const r3 = await resend.emails.send({
-          from: GUIDE_FROM_EMAIL,
+          from: leadFrom,
           replyTo: TO_EMAIL,
           to: leadEmail,
           subject: templates.day3.subject,
@@ -401,7 +410,7 @@ router.post('/api/guide', async (req, res) => {
       ? (opts) => sendOrThrow(resend, opts)
       : (opts) => resend.emails.send(opts);
     await deliverySend({
-      from: GUIDE_FROM_EMAIL,
+      from: leadFrom,
       replyTo: TO_EMAIL,
       to: leadEmail,
       subject: templates.delivery.subject,
