@@ -3,8 +3,9 @@
 // footer, the CTA strip and cruise pages, and keep the China, sports and
 // theme park pages' own labels. The shared footer and CTA strip read a
 // per-page label, so those pages keep their current shared labels.
-// The Disney Cruise Line page is ambiguous (cruise or Disney?) and keeps its
-// current labels until Chuck rules. Also locks AA contrast for footer text.
+// Chuck later (Dec 7, 2026 5:22 PM ET): Disney Cruise Line counts as a cruise
+// page, so its hero, CTA strip and footer take the ship label. Also locks AA
+// contrast for footer text and for the CTA strip button.
 process.env.NODE_ENV = 'production';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -70,7 +71,7 @@ function planLinks(html) {
 }
 
 // Pages where the shared footer and CTA strip take the ship label.
-const SHIP_SHARED = ['/', '/royal-caribbean', '/about', '/compliance', '/guide', '/privacy', '/showcase', '/plan'];
+const SHIP_SHARED = ['/', '/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/guide', '/privacy', '/showcase', '/plan'];
 // Pages that keep their current shared footer and CTA strip labels.
 const KEEP_SHARED = {
   '/china': 'China',
@@ -78,7 +79,6 @@ const KEEP_SHARED = {
   '/theme-parks': 'theme parks hub',
   '/disney-world': 'Disney World (theme park)',
   '/universal': 'Universal (theme park)',
-  '/disney-cruise-line': 'Disney Cruise Line (ambiguous, awaiting ruling)',
 };
 
 for (const p of SHIP_SHARED) {
@@ -89,20 +89,22 @@ for (const p of SHIP_SHARED) {
   });
 }
 
-for (const p of ['/royal-caribbean', '/about', '/compliance']) {
+for (const p of ['/royal-caribbean', '/disney-cruise-line', '/about', '/compliance']) {
   test(`${p}: CTA strip planning link reads "${SHIP}"`, async () => {
     const z = planLinks(await page(p));
     assert.deepEqual(z.ctaStrip, [SHIP]);
   });
 }
 
-test('/royal-caribbean: cruise page hero planning link reads the ship label', async () => {
-  const html = await page('/royal-caribbean');
-  const hero = /<section[^>]*dest-page-hero[\s\S]*?<\/section>/.exec(html);
-  assert.ok(hero, 'hero section found');
-  const z = planLinks(hero[0]);
-  assert.deepEqual(z.main, [SHIP]);
-});
+for (const p of ['/royal-caribbean', '/disney-cruise-line']) {
+  test(`${p}: cruise page hero planning link reads the ship label`, async () => {
+    const html = await page(p);
+    const hero = /<section[^>]*dest-page-hero[\s\S]*?<\/section>/.exec(html);
+    assert.ok(hero, 'hero section found');
+    const z = planLinks(hero[0]);
+    assert.deepEqual(z.main, [SHIP]);
+  });
+}
 
 for (const [p, name] of Object.entries(KEEP_SHARED)) {
   test(`${p} (${name}): shared footer and CTA strip keep their current labels`, async () => {
@@ -119,7 +121,7 @@ test('China, sports, theme park and compliance pages keep their own planning lab
   assert.ok(china.length >= 2 && china.every((t) => t === 'Plan your China trip'), `china main: ${china}`);
   const sports = planLinks(await page('/sports')).main;
   assert.ok(sports.length >= 3 && sports.every((t) => t === 'Request a Quote'), `sports main: ${sports}`);
-  for (const p of ['/disney-world', '/universal', '/disney-cruise-line']) {
+  for (const p of ['/disney-world', '/universal']) {
     assert.deepEqual(planLinks(await page(p)).main, ['Start Your Escape'], `${p} hero`);
   }
   assert.deepEqual(planLinks(await page('/compliance')).main, ['Schedule a Call']);
@@ -210,3 +212,54 @@ for (const file of ['public/css/_footer.css', 'public/css/main.bundle.css']) {
     }
   });
 }
+
+// ---- CTA strip button contrast ----
+
+test('CTA strip button uses the gold button style, not the purple one', async () => {
+  for (const p of ['/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/disney-world', '/universal']) {
+    const html = await page(p);
+    const strip = /<section class="cta-strip"[\s\S]*?<\/section>/.exec(html);
+    assert.ok(strip, `${p} CTA strip found`);
+    const btn = /<a\b[^>]*class="([^"]*)"[^>]*>/.exec(strip[0].slice(strip[0].indexOf('cta-strip__actions')));
+    assert.ok(btn, `${p} CTA strip button found`);
+    assert.match(btn[1], /\bbtn--gold\b/, `${p} button class`);
+    assert.doesNotMatch(btn[1], /\bbtn--purple\b/, `${p} button class`);
+  }
+});
+
+for (const file of ['public/css/_typography.css', 'public/css/main.bundle.css']) {
+  test(`${file}: gold button text and hover text are at least ${AA_NORMAL_TEXT}:1`, () => {
+    const css = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    const vars = cssVars();
+    for (const sel of ['.btn--gold', '.btn--gold:hover']) {
+      const body = ruleBody(css, sel);
+      const bg = resolve(/background:\s*([^;]+);/.exec(body)[1], vars).hex;
+      // Hover does not restate the text color, so it inherits the default gold button color.
+      const own = /(?:^|;|\n)\s*color:\s*([^;]+);/.exec(body);
+      const base = /(?:^|;|\n)\s*color:\s*([^;]+);/.exec(ruleBody(css, '.btn--gold'));
+      const fg = resolve((own || base)[1], vars).hex;
+      const ratio = contrast(fg, bg);
+      assert.ok(ratio >= AA_NORMAL_TEXT, `${sel}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
+    }
+  });
+}
+
+test('CTA strip button focus ring is at least 3:1 against the strip background', () => {
+  const strip = fs.readFileSync(path.join(__dirname, '..', 'public/css/_cta-strip.css'), 'utf8');
+  const vars = cssVars();
+  const stripBg = resolve(/background-color:\s*([^;]+);/.exec(ruleBody(strip, '.cta-strip'))[1], vars).hex;
+  const focus = ruleBody(strip, '.cta-strip__actions .btn:focus-visible');
+  const ring = resolve(/outline:\s*[\d.]+px\s+\w+\s+([^;]+);/.exec(focus)[1], vars).hex;
+  const ratio = contrast(ring, stripBg);
+  assert.ok(ratio >= 3, `focus ring ${ring} on strip ${stripBg} is ${ratio.toFixed(2)}:1`);
+});
+
+// ---- Disney stays apart from other suppliers ----
+
+test('/disney-cruise-line: page content (outside shared nav, author bio and footer) names no other supplier', async () => {
+  const html = await page('/disney-cruise-line');
+  let main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  main = main.replace(/<section[^>]*class="[^"]*author-bio[\s\S]*?<\/section>/, '');
+  const others = main.match(/royal caribbean|carnival|norwegian|virgin voyages|msc|celebrity/gi) || [];
+  assert.deepEqual(others, [], `other suppliers in DCL content: ${others}`);
+});

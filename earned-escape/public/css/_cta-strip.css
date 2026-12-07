@@ -97,3 +97,15 @@
     text-align: left;
   }
 }
+
+/* CTA strip button: gold fill with plum text (4.82:1) on the purple strip.
+   Hover lightens the gold (6.51:1). Focus ring is cream (4.37:1 against the strip). */
+.cta-strip__actions .btn:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.cta-strip__actions .btn:active {
+  background: var(--gold);
+  border-color: var(--navy-deep);
+}
