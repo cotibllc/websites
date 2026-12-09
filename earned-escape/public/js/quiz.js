@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
       desc = `A cruise built around your style. Chuck helps you pick the right ship, cabin spot, and dining plan for a smooth trip.`;
     } else if (setting === 'parks') {
       title = `${answers.partyLabel} Park Adventure`;
-      desc = `A fun escape to the Orlando theme parks. Chuck handles the hard parts: hotels, getting around, ride passes, and meals. You get to enjoy the fun.`;
+      desc = `A fun escape to the Orlando theme parks. Chuck handles the hard parts: hotels, getting around, ride passes, and meals. You choose what you want to do.`;
     } else if (setting === 'adventure') {
       title = `Grand Bucket-List Adventure`;
       desc = `A highly customized international journey, like exploring Beijing, the Great Wall of China, Xi'an, Chongqing, or Singapore. Drawing on Chuck's firsthand travel experience, we'll design a high-precision, unforgettable itinerary.`;
