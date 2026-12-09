@@ -1,6 +1,6 @@
 .about {
-  background: #fff;
-  color: #243332;
+  background: var(--warm-bg);
+  color: var(--navy-deep);
   padding: 64px var(--section-pad-x);
   scroll-margin-top: 76px;
   letter-spacing: 0;
@@ -18,7 +18,7 @@
 .about__eyebrow {
   font-size: 12px;
   font-weight: 600;
-  color: #65516e;
+  color: var(--navy-deep);
   margin: 0 0 12px;
 }
 
@@ -28,7 +28,6 @@
   line-height: 1.2;
   letter-spacing: 0;
   margin: 0 0 28px;
-  max-width: 24ch;
 }
 
 .about__text h3 {
@@ -47,7 +46,7 @@
 }
 
 .about__text .about__takeaway {
-  border-top: 1px solid #d9e1df;
+  border-top: 1px solid rgba(81, 46, 95, 0.25);
   padding-top: 22px;
   margin-top: 24px;
 }
@@ -65,11 +64,11 @@
   font-size: 11px;
   font-weight: 400;
   line-height: 1.6;
-  color: #52635f;
+  color: var(--navy-deep);
   margin-top: 10px;
 }
 
-.about__planning-link, .about__story-link {
+.about__story-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -81,7 +80,7 @@
   text-underline-offset: 4px;
 }
 
-.about a:hover { color: #244f49; }
+.about a:hover { text-decoration-thickness: 2px; }
 .about a:focus-visible { outline: 2px solid #512e5f; outline-offset: 4px; }
 
 @media (max-width: 899px) {
