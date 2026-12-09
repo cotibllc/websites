@@ -209,7 +209,7 @@ test('rendered sitemap pages have no old fee phrases', async () => {
 });
 
 test('rendered pages and EE site source have no corporate IT', async () => {
-  const checked = ['/', '/about', '/theme-parks', '/universal', '/disney-world', '/disney-cruise-line', '/plan', '/royal-caribbean'];
+  const checked = ['/', '/about', '/theme-parks', '/universal', '/disney-world', '/disney-cruise-line', '/royal-caribbean'];
   for (const p of checked) {
     const { res, body } = await get(p);
     assert.ok(res.status === 200 || res.status === 307, `${p} ${res.status}`);

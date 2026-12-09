@@ -8,7 +8,6 @@ const urls = [
   // /showcase is unlisted (noindex) and must stay out of this list.
 
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/plan', priority: '0.95', changefreq: 'monthly' },
   { loc: '/royal-caribbean', priority: '0.9', changefreq: 'monthly' },
   { loc: '/disney-cruise-line', priority: '0.85', changefreq: 'monthly' },
   { loc: '/disney-world', priority: '0.8', changefreq: 'monthly' },

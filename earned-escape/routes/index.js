@@ -204,15 +204,6 @@ router.get('/universal', (req, res) => {
   });
 });
 
-router.get('/plan', (req, res) => {
-  res.render('pages/plan.njk', {
-    site,
-    title: 'Royal Caribbean Cruise Planning Call | Earned Escape',
-    description: 'Book a free 30-minute Royal Caribbean cruise planning call with Chuck. Get clear guidance on ships, cabins, itineraries, and the next booking step.',
-    canonical: '/plan',
-  });
-});
-
 router.get('/compliance', (req, res) => {
   res.render('pages/compliance.njk', {
     site,

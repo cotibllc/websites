@@ -23,7 +23,7 @@ test.after(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
-for (const path of ['/', '/about', '/plan', '/guide', '/china', '/royal-caribbean']) {
+for (const path of ['/', '/about', '/guide', '/china', '/royal-caribbean']) {
   test(`GET ${path} renders 200 HTML`, async () => {
     const res = await fetch(base + path);
     assert.equal(res.status, 200);
