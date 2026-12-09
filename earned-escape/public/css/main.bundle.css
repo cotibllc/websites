@@ -1393,6 +1393,18 @@ em {
   }
 }
 
+/* CTA strip button: gold fill with plum text (4.82:1) on the purple strip.
+   Hover lightens the gold (6.51:1). Focus ring is cream (4.37:1 against the strip). */
+.cta-strip__actions .btn:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.cta-strip__actions .btn:active {
+  background: var(--gold);
+  border-color: var(--navy-deep);
+}
+
 
 /* ==========================================================================
    Imported: _destination-page.css
@@ -2541,7 +2553,7 @@ body.dest-page .reveal {
   font-style: italic;
   font-size: 16px;
   font-weight: 300;
-  color: rgba(201, 168, 76, 0.6);
+  color: var(--gold);
   margin-bottom: 12px;
 }
 
@@ -2549,7 +2561,7 @@ body.dest-page .reveal {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 300;
-  color: rgba(248, 245, 238, 0.35);
+  color: var(--white);
   line-height: 1.7;
   margin-bottom: 20px;
   max-width: 36ch;
@@ -2558,7 +2570,7 @@ body.dest-page .reveal {
 .footer-copy {
   font-family: var(--font-body);
   font-size: 11px;
-  color: rgba(248, 245, 238, 0.2);
+  color: var(--white);
 }
 
 .footer-col__heading {
@@ -2567,7 +2579,7 @@ body.dest-page .reveal {
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(201, 168, 76, 0.5);
+  color: var(--gold);
   margin-bottom: 20px;
 }
 
@@ -2582,13 +2594,16 @@ body.dest-page .reveal {
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 300;
-  color: rgba(248, 245, 238, 0.4);
+  color: var(--white);
   text-decoration: none;
   transition: color var(--transition-base);
 }
 
-.footer-link:hover {
-  color: rgba(248, 245, 238, 0.8);
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-bottom {
@@ -2604,14 +2619,14 @@ body.dest-page .reveal {
 .footer-bottom__copy {
   font-family: var(--font-body);
   font-size: 13px;
-  color: rgba(248, 245, 238, 0.8);
+  color: var(--white);
 }
 
 .footer-bottom__domains {
   font-family: var(--font-body);
   font-size: 10px;
   letter-spacing: 0.05em;
-  color: rgba(201, 168, 76, 0.25);
+  color: var(--gold);
 }
 
 /* 404 page */
@@ -2678,7 +2693,7 @@ body.dest-page .reveal {
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.75;
+  color: var(--white);
 }
 .footer-group__divider {
   border: 0;
@@ -2689,7 +2704,7 @@ body.dest-page .reveal {
 .footer-bottom__address {
   display: block;
   font-size: 12px;
-  opacity: 0.8;
+  color: var(--white);
 }
 
 
