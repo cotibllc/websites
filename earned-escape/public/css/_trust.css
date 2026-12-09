@@ -1,9 +1,15 @@
 .trust {
-  background: #f7f4ee;
-  color: #243332;
+  background: var(--warm-bg);
+  color: var(--navy-deep);
   padding: 64px var(--section-pad-x);
   scroll-margin-top: 76px;
   letter-spacing: 0;
+}
+
+/* Gold text on cream is 2.1:1; the homepage eyebrow uses plum (10.3:1) */
+.trust .section-eyebrow {
+  color: var(--navy-deep);
+  opacity: 1;
 }
 
 .trust__inner {
@@ -51,7 +57,7 @@
 .trust__action-note {
   margin: 14px 0 0;
   font: 400 11px/1.6 var(--font-body);
-  color: #52635f;
+  color: var(--navy-deep);
   text-align: center;
 }
 

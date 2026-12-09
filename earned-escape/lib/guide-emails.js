@@ -114,7 +114,7 @@ ${rcFooterHtml(token)}`);
         return shell(this.preview, `
   <p style="${P}">Hi ${escapeHtml(name)},</p>
   <p style="${P}">Planning a cruise can quickly turn from exciting to overwhelming once you start looking at deck plans, beverage packages, and dining reservations.</p>
-  <p style="${P}">I built Earned Escape specifically to take that mental load off of families. You shouldn't need a spreadsheet just to figure out how to feed your family on vacation.</p>
+  <p style="${P}">I built Earned Escape to take that mental load off of families, so you have room to choose what you want. You shouldn't need a spreadsheet just to figure out how to feed your family on vacation.</p>
   <p style="${P}">If you're starting to feel stuck, or if you just want a second set of eyes on an itinerary you're considering, let's hop on a quick 30-minute planning call. There's zero pressure. Trips booked through my suppliers are planned at no extra fee.</p>
   <p style="margin: 24px 0;"><a href="${publicBaseUrl()}/plan" style="${BTN}">Reserve My Planning Call</a></p>
   <p style="${P}">Either way, I hope you have an incredible trip. You've earned it!</p>
