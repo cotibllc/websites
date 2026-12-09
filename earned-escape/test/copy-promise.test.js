@@ -10,9 +10,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
 const app = require('../app');
 const { getTemplates } = require('../lib/guide-emails');
+const { readPdf } = require('./helpers/pdf-text');
 
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -104,14 +104,24 @@ test('B1 guide day 7 email carries the new line', () => {
 });
 
 test('B2 guide PDF (5 pages) carries the new closing line and keeps fee and disclosure', () => {
-  const pdf = path.join(ROOT, 'public', 'downloads', '5-mistakes-first-time-cruisers-make.pdf');
-  const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
-  assert.match(info, /^Pages:\s+5$/m);
-  const text = execFileSync('pdftotext', ['-raw', pdf, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  // Pure JS reader (test/helpers/pdf-text.js): the CI runner has no poppler.
+  const pdf = readPdf(path.join(ROOT, 'public', 'downloads', '5-mistakes-first-time-cruisers-make.pdf'));
+  assert.equal(pdf.pages, 5, 'Kids entries');
+  assert.equal(pdf.count, 5, 'root /Count');
+  assert.equal(pdf.pageObjects, 5, '/Type /Page objects');
+  const text = pdf.text;
   assert.ok(text.includes('I built Earned Escape to take the mental load off of families. You bring the vision and make the calls; I handle the logistics and the details.'));
   assert.ok(!text.includes('risk-mitigation, and endless details'));
   assert.ok(text.includes('Trips booked through my suppliers are planned at no extra fee.'));
   assert.ok(text.includes('Earned Escape is operated by COTIB Adventures LLC.'));
+});
+
+test('PDF reader finds the text it is asked about and rejects a missing line', () => {
+  // Guards the B2 negative check against passing because extraction returned nothing.
+  const { text } = readPdf(path.join(ROOT, 'public', 'downloads', '5-mistakes-first-time-cruisers-make.pdf'));
+  assert.ok(text.length > 4000, `extracted ${text.length} characters`);
+  assert.ok(text.includes('Independent Advisor | Earned Escape'));
+  assert.ok(!text.includes('this line is not in the guide'));
 });
 
 test('lines kept exactly: Independent Advisor and fee line still on the homepage', async () => {
