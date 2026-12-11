@@ -15,6 +15,15 @@ export interface FieldMemoEntry {
 
 export const fieldMemos: FieldMemoEntry[] = [
   {
+    videoId: "pGs50E0-8Vk",
+    slug: "gift-policy-update",
+    fmCode: "FM-07",
+    status: "FILED",
+    title: "Holiday Gift Policy Update · Now in Effect | Synergy Corp Field Memo",
+    rub: "The only preapproved gift is from the company store. The company store is out of stock.",
+    published: "2026-12-11T00:00:00.000Z",
+  },
+  {
     videoId: "-9mfkrSR3VU",
     slug: "feedback-window",
     fmCode: "FM-06",
