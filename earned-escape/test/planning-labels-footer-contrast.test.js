@@ -75,10 +75,11 @@ function planLinks(html) {
 // "Tell me about your trip", locked in homepage-reframe.test.js.
 const SHIP_SHARED = ['/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/guide', '/privacy', '/showcase'];
 // Pages that keep their current shared footer and CTA strip labels.
+// The theme parks hub left this list on Dec 12, 2026 (reframe, Option A): its
+// footer reads "Tell me about your trip", locked in theme-parks-reframe.test.js.
 const KEEP_SHARED = {
   '/china': 'China',
   '/sports': 'sports',
-  '/theme-parks': 'theme parks hub',
   '/disney-world': 'Disney World (theme park)',
   '/universal': 'Universal (theme park)',
 };

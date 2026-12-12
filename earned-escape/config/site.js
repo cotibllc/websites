@@ -9,7 +9,6 @@ const castleDreamsQuote = 'https://castledreamstravel.com/request-a-quote';
 const consultationUrl = optionalUrl(process.env.CONSULTATION_URL) || '/plan';
 const rcGuideUrl = optionalUrl(process.env.RC_GUIDE_URL);
 const disneyGuideUrl = optionalUrl(process.env.DISNEY_GUIDE_URL);
-const universalUrl = optionalUrl(process.env.UNIVERSAL_PAGE_URL) || `${siteUrl}/?tab=parks#destinations`;
 const facebookUrl = optionalUrl(process.env.FACEBOOK_URL) || 'https://www.facebook.com/profile.php?id=61570748012625';
 const tiktokUrl = optionalUrl(process.env.TIKTOK_URL);
 
@@ -20,7 +19,7 @@ const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY && !process.env.TURNSTI
 module.exports = {
   siteUrl,
   // Bump when static assets change (cache-bust CDN after deploy)
-  assetVersion: '20261212-home',
+  assetVersion: '20261212-parks',
   // ── BRAND
   brand: {
     name: 'Earned Escape',
@@ -49,7 +48,6 @@ module.exports = {
     consultation: consultationUrl,
     rcGuide: rcGuideUrl,
     disneyGuide: disneyGuideUrl,
-    universalLink: universalUrl,
     castleDreamsQuote,
   },
 
