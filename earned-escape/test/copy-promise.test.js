@@ -40,9 +40,6 @@ const LINES = [
   ['C3', 'views/partials/why.njk',
     '"I handle the details that need handling before you leave, and you choose the rest."',
     'The best vacations feel effortless on your side because someone thoughtful handled the details before you left.'],
-  ['C4', 'views/partials/destinations.njk',
-    "I'll walk you through the planning, and you choose the resort and the park days.",
-    'Let me handle the planning so you can be fully present for every moment of it.'],
   ['C5', 'public/js/quiz.js',
     'You choose what you want to do.',
     'You get to enjoy the fun.'],
@@ -76,6 +73,25 @@ for (const [id, file, next, old] of LINES) {
     assert.ok(!src.includes(old), `${id} old line still present`);
   });
 }
+
+// C4 lived in views/partials/destinations.njk, an orphan partial no page
+// included. Chuck approved deleting it on Dec 12, 2026 (theme parks reframe,
+// Decision 6) because its tab list put Disney next to another supplier. The
+// old done-for-you line must not come back anywhere in the views.
+test('C4 destinations.njk is deleted and its old done-for-you line is gone from every view', () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'views/partials/destinations.njk')), 'destinations.njk deleted');
+  const old = 'Let me handle the planning so you can be fully present for every moment of it.';
+  const hits = [];
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (fs.readFileSync(full, 'utf8').includes(old)) hits.push(path.relative(ROOT, full));
+    }
+  };
+  walk(path.join(ROOT, 'views'));
+  assert.deepEqual(hits, []);
+});
 
 test('A1 /disney-world renders the new line', async () => {
   const html = await get('/disney-world');

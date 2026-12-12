@@ -629,3 +629,26 @@ body.dest-page .reveal {
 .dest-credentials__list strong {
   color: var(--navy-deep);
 }
+
+/* One plain link from each supplier page back to the neutral theme parks hub
+   (Disney adjacency rule, Option A, Dec 12, 2026). */
+.supplier-backlink {
+  margin: 0;
+  padding: 28px var(--section-pad-x) 36px;
+  background: var(--warm-bg);
+  text-align: center;
+  font: 600 16px/1.6 var(--font-body);
+}
+
+.supplier-backlink__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.supplier-backlink__link:hover { color: var(--navy-mid); text-decoration-thickness: 2px; }
+.supplier-backlink__link:focus-visible { outline: 2px solid var(--navy-deep); outline-offset: 4px; }

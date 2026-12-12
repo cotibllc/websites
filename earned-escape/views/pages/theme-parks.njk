@@ -1,46 +1,120 @@
 {% extends "layout/base.njk" %}
 
-{# Planning label override (Chuck, Dec 7, 2026): this page keeps its current footer labels. #}
-{% set footerPlanningLabelResources = "Start Your Escape" %}
-{% set footerPlanningLabelConnect = "Reserve a Planning Call" %}
+{# Theme parks hub reframe (Chuck approved Option A, Sat Dec 12, 2026, via
+   Primary). Same design reference as the homepage: the paper itinerary folder
+   a careful travel agent hands you. Cream stock, plain serif headings, one
+   plum accent, scenes set like itinerary entries. No eyebrows, chips or
+   numbering. Disney adjacency rule: this page names no supplier and no park,
+   and links to no supplier page. Guarded by test/theme-parks-reframe.test.js. #}
+{% set footerPlanningLabelResources = "Tell me about your trip" %}
+{% set footerPlanningLabelConnect = "Tell me about your trip" %}
 
 {% block content %}
-
-<section class="dest-story" id="top" aria-labelledby="theme-parks-heading">
-  <div class="dest-story__inner">
-    <div class="dest-story__text">
-      <p class="section-eyebrow">Theme parks</p>
-      <h1 class="dest-story__headline" id="theme-parks-heading">Theme park <em>planning.</em></h1>
-      <p class="dest-story__body">Theme park trips go better with a plan. I help you choose the right dates, hotel, and park days for your group, then build each day around what your family actually wants to do.</p>
-      <p class="dest-story__body">Trips booked through my suppliers are planned at no extra fee. Pick a destination below to see how I help.</p>
+<section class="home-hero home-hero--text" id="hero" aria-labelledby="hero-heading">
+  <div class="home-hero__inner">
+    <div class="home-hero__note">
+      <h1 class="home-hero__headline" id="hero-heading">Show up at the park with nothing left to figure out.</h1>
+      <p class="home-hero__body">Tell me who is coming and what kind of days you want. I handle the parts that need handling, and you choose.</p>
+      <p class="home-hero__fee">Trips booked through my suppliers are planned at no extra fee.</p>
+      <div class="home-hero__booking">
+        <a href="{{ site.links.consultation }}" class="btn btn--gold">Tell me about your trip</a>
+        <p class="home-hero__call">A 30 minute call. No pressure.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="dest-story" id="universal" aria-labelledby="universal-heading">
-  <div class="dest-story__inner">
-    <div class="dest-story__text">
-      <p class="section-eyebrow">Universal</p>
-      <h2 class="dest-story__headline" id="universal-heading">Universal Orlando</h2>
-      <p class="dest-story__body">Hotel choice, park days, and how to fit Epic Universe into your trip.</p>
-      <a href="/universal" class="btn btn--gold">Universal Orlando planning</a>
+<section class="home-sec" id="scenes" aria-labelledby="scenes-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="scenes-heading">What this looks like</h2>
+      <p>These are pictures of what the trip can be, not client stories. Tell me which one is closest to yours.</p>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">The first trip with little kids</h3>
+        <div class="entry__body"><p>You know which park comes first and when the afternoon break is. When the little one needs a nap, the plan already has room for it.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The ride-first group</h3>
+        <div class="entry__body"><p>Teens or adults who came for the big rides. If your hotel gets you in early, the day is built around that first hour, when the lines are short.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">Three generations together</h3>
+        <div class="entry__body"><p>Grandparents keep their own pace. The hotel is close enough that a midday break is easy, and the kids still get their ride list.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The slower day</h3>
+        <div class="entry__body"><p>A couple, or kids who are older now. Time for the food and the shows, not only the rides.</p></div>
+      </div>
+    </div>
+    <p class="home-sec__close">Not sure which parks fit your group? Tell me who is going. Working that out is part of the plan.</p>
+  </div>
+</section>
+
+<section class="home-sec" id="handoff" aria-labelledby="handoff-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="handoff-heading">I handle the parts that need handling, and you choose.</h2>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">What I handle</h3>
+        <div class="entry__body"><p>Where you stay, which park on which day, tickets and ride-pass options, getting between the hotel and the parks, meal reservations, and a backup for a rain day or a tired kid.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">What you choose</h3>
+        <div class="entry__body"><p>Which parks, how many days, the pace, where the extra money is worth it, and the final call on every option I bring you. You make the call.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The fee</h3>
+        <div class="entry__body"><p>Trips booked through my suppliers are planned at no extra fee.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="dest-story" id="disney" aria-labelledby="disney-heading">
-  <div class="dest-story__inner">
-    <div class="dest-story__text">
-      <p class="section-eyebrow">Disney</p>
-      <h2 class="dest-story__headline" id="disney-heading">Disney</h2>
-      <p class="dest-story__body">Planning help for a Disney vacation, from park days to sailings.</p>
-      <p class="dest-story__body"><a href="/disney-world">Walt Disney World planning</a></p>
-      <p class="dest-story__body"><a href="/disney-cruise-line">Disney Cruise Line planning</a></p>
-      {% if site.links.disneyGuide %}
-      <p class="dest-story__body"><a href="{{ site.links.disneyGuide }}" target="_blank" rel="noopener noreferrer">Disney Quick-Start Guide</a></p>
-      {% endif %}
+<section class="home-sec" id="decision" aria-labelledby="decision-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="decision-heading">One decision, so you can see how it works</h2>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">The question</h3>
+        <div class="entry__body"><p>Hotel first, or tickets first? I start with where you stay. The hotel decides which parks you can walk to, how early you can get in, and how you get around all day. Once that is set, the park order and the tickets follow.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">What you get</h3>
+        <div class="entry__body"><p>Two or three hotel options, each with the price and the trade-off. You pick.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
+<section class="home-sec" id="your-guide" aria-labelledby="guide-heading">
+  <div class="home-sec__inner home-guide">
+    <figure class="home-guide__photo">
+      <picture>
+        <source srcset="/images/photos/great-wall-smiling-story.webp?v={{ site.assetVersion }}" type="image/webp">
+        <img src="/images/photos/great-wall-smiling-story.jpg?v={{ site.assetVersion }}" width="1200" height="1600"
+          alt="Chuck Betancourt smiling at the Great Wall of China" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+    <div class="home-guide__text">
+      <h2 id="guide-heading">Your guide</h2>
+      <p>I'm Chuck. I have taken my own family to the parks more than once, with different ages, group sizes and budgets. That is where the hotel-first habit comes from.</p>
+      <p class="home-guide__credit">Chuck Betancourt, Independent Advisor, Earned Escape</p>
+      <a href="/about" class="home-link home-guide__more">More about Chuck</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec home-close" id="closing" aria-labelledby="closing-heading">
+  <div class="home-sec__inner">
+    <h2 id="closing-heading">Ready to talk it through?</h2>
+    <p>Tell me which parks you have in mind, or tell me the kind of days you want and I will lay out the options.</p>
+    <a href="{{ site.links.consultation }}" class="btn btn--gold">Tell me about your trip</a>
+  </div>
+</section>
 {% endblock %}
