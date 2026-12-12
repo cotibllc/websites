@@ -75,11 +75,12 @@ function planLinks(html) {
 // "Tell me about your trip", locked in homepage-reframe.test.js.
 const SHIP_SHARED = ['/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/guide', '/privacy', '/showcase'];
 // Pages that keep their current shared footer and CTA strip labels.
-// The theme parks hub left this list on Dec 12, 2026 (reframe, Option A): its
-// footer reads "Tell me about your trip", locked in theme-parks-reframe.test.js.
+// /sports left this list on Dec 12, 2026 (reframe, Chuck overrode the Dec 7
+// ruling): every planning link there reads "Tell me about your trip", locked
+// in sports-reframe.test.js. The theme parks hub left the same day (reframe,
+// Option A), locked in theme-parks-reframe.test.js.
 const KEEP_SHARED = {
   '/china': 'China',
-  '/sports': 'sports',
   '/disney-world': 'Disney World (theme park)',
   '/universal': 'Universal (theme park)',
 };
@@ -119,11 +120,9 @@ for (const [p, name] of Object.entries(KEEP_SHARED)) {
   });
 }
 
-test('China, sports, theme park and compliance pages keep their own planning labels', async () => {
+test('China, theme park and compliance pages keep their own planning labels', async () => {
   const china = planLinks(await page('/china')).main;
   assert.ok(china.length >= 2 && china.every((t) => t === 'Plan your China trip'), `china main: ${china}`);
-  const sports = planLinks(await page('/sports')).main;
-  assert.ok(sports.length >= 3 && sports.every((t) => t === 'Request a Quote'), `sports main: ${sports}`);
   for (const p of ['/disney-world', '/universal']) {
     assert.deepEqual(planLinks(await page(p)).main, ['Start Your Escape'], `${p} hero`);
   }

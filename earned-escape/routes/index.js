@@ -187,8 +187,11 @@ router.get('/sports', (req, res) => {
     site,
     bodyClass: 'dest-page sports-page',
     sports: sportsEvents,
-    title: 'Sports Event Travel Packages | Earned Escape',
-    description: 'Sports event travel packages through Roadtrips: Rose Bowl, Super Bowl, Masters, Kentucky Derby, Indy 500, Wimbledon and more. Request a quote with Chuck.',
+    // Chuck, Dec 12, 2026: keep the fee line off /sports (including the
+    // shared TravelAgency JSON-LD) until supplier commission terms are confirmed.
+    omitFeeLine: true,
+    title: 'Sports Event Travel | Earned Escape',
+    description: 'Plan a trip to the Daytona 500, the Masters, the Kentucky Derby, Wimbledon and more. Tell me the event and who is going.',
     canonical: '/sports',
   });
 });
