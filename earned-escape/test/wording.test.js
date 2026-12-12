@@ -10,9 +10,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const app = require('../app');
 
-const HOME_TITLE = 'Earned Escape | Trips Planned Around How You Travel';
+const HOME_TITLE = 'Earned Escape | Show up with nothing left to figure out';
+// Homepage reframe, Chuck approved Dec 12, 2026.
 const HOME_META =
-  'Trips planned around how you travel, including family cruises, theme parks, Europe and Asia. Trips booked through my suppliers are planned at no extra fee.';
+  'Family trips, honeymoons and milestones, planned so you arrive with nothing left to figure out. Trips booked through my suppliers are planned at no extra fee.';
 const RC_TITLE = 'Royal Caribbean Cruise Planning for Families | Earned Escape';
 const RC_META =
   'Royal Caribbean planning around how your family travels, from firsthand sailings. Trips booked through my suppliers are planned at no extra fee.';
@@ -22,7 +23,7 @@ const ABOUT_META =
 const FEE_LINE = 'Trips booked through my suppliers are planned at no extra fee.';
 const SCHEMA_DESC =
   'Trips planned around how you travel: family cruises, theme park vacations, active and outdoor trips, Europe and Asia. Every trip gets luxury-level care, whatever the style or budget. Trips booked through my suppliers are planned at no extra fee.';
-const NEW_H1 = '<h1 class="hero__headline" id="hero-heading">Trips planned around how you travel</h1>';
+const NEW_H1 = '<h1 class="home-hero__headline" id="hero-heading">Show up with nothing left to figure out.</h1>';
 const OLD_H1 = '<h1 class="hero__headline" id="hero-heading">Royal Caribbean<br>Cruise Planning</h1>';
 const OLD_FEE = /No planning fee|no planning fee|There is no planning fee|without adding a separate planning fee|Zero pressure, no planning fee|zero planning fee|costs nothing/i;
 const FEE_RE = new RegExp(FEE_LINE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -77,7 +78,7 @@ test('homepage title, descriptions, schema, and H1', async () => {
   assertDescriptions(body, HOME_META);
   assert.match(body, new RegExp(NEW_H1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.doesNotMatch(body, new RegExp(OLD_H1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(body, /I plan family cruises, theme park trips, active travel, Europe and Asia around how you like to travel/);
+  assert.match(body, /I handle the parts that need handling, and you choose\./);
   assert.match(body, new RegExp(SCHEMA_DESC.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(body, /"priceRange": "\$\$-\$\$\$\$"/);
   assert.equal(meta(body, 'name', 'twitter:site'), null);

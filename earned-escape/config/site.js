@@ -20,7 +20,7 @@ const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY && !process.env.TURNSTI
 module.exports = {
   siteUrl,
   // Bump when static assets change (cache-bust CDN after deploy)
-  assetVersion: '20261127-showcase',
+  assetVersion: '20261212-home',
   // ── BRAND
   brand: {
     name: 'Earned Escape',
@@ -74,9 +74,11 @@ module.exports = {
 
   // ── SEO
   seo: {
-    title: "Earned Escape | Trips Planned Around How You Travel",
+    title: 'Earned Escape | Show up with nothing left to figure out',
+    // Approved draft meta was 179 characters; trimmed to fit the House Rule 37
+    // 160 limit (dropped "milestone trips and event weekends" wording to "milestones").
     description:
-      "Trips planned around how you travel, including family cruises, theme parks, Europe and Asia. Trips booked through my suppliers are planned at no extra fee.",
+      'Family trips, honeymoons and milestones, planned so you arrive with nothing left to figure out. Trips booked through my suppliers are planned at no extra fee.',
     ogImage: '/images/og/og-default.png',
   },
 };
