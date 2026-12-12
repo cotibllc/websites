@@ -8,12 +8,15 @@ const urls = [
   // /showcase is unlisted (noindex) and must stay out of this list.
 
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
+  // Disney adjacency rule (Chuck, Oct 12 and Dec 12, 2026): a Disney URL never
+  // sits next to another supplier's URL (/universal, /royal-caribbean).
+  // Guarded by test/theme-parks-reframe.test.js.
   { loc: '/royal-caribbean', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/disney-cruise-line', priority: '0.85', changefreq: 'monthly' },
-  { loc: '/disney-world', priority: '0.8', changefreq: 'monthly' },
   { loc: '/theme-parks', priority: '0.8', changefreq: 'monthly' },
   { loc: '/universal', priority: '0.8', changefreq: 'monthly' },
   { loc: '/sports', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/disney-cruise-line', priority: '0.85', changefreq: 'monthly' },
+  { loc: '/disney-world', priority: '0.8', changefreq: 'monthly' },
   { loc: '/china', priority: '0.8', changefreq: 'monthly' },
   { loc: '/about', priority: '0.7', changefreq: 'monthly' },
   { loc: '/compliance', priority: '0.4', changefreq: 'yearly' },

@@ -175,9 +175,9 @@ router.get('/disney-cruise-line', (req, res) => {
 router.get('/theme-parks', (req, res) => {
   res.render('pages/theme-parks.njk', {
     site,
-    bodyClass: 'dest-page',
-    title: 'Theme Park Planning | Earned Escape',
-    description: 'Theme park trip planning with Earned Escape. Choose a destination to see how Chuck helps families plan it.',
+    bodyClass: 'home theme-parks-page',
+    title: 'Theme Park Trips | Show up with nothing left to figure out',
+    description: 'Theme park trips planned so your family shows up with nothing left to figure out. Trips booked through my suppliers are planned at no extra fee.',
     canonical: '/theme-parks',
   });
 });
@@ -187,8 +187,11 @@ router.get('/sports', (req, res) => {
     site,
     bodyClass: 'dest-page sports-page',
     sports: sportsEvents,
-    title: 'Sports Event Travel Packages | Earned Escape',
-    description: 'Sports event travel packages through Roadtrips: Rose Bowl, Super Bowl, Masters, Kentucky Derby, Indy 500, Wimbledon and more. Request a quote with Chuck.',
+    // Chuck, Dec 12, 2026: keep the fee line off /sports (including the
+    // shared TravelAgency JSON-LD) until supplier commission terms are confirmed.
+    omitFeeLine: true,
+    title: 'Sports Event Travel | Earned Escape',
+    description: 'Plan a trip to the Daytona 500, the Masters, the Kentucky Derby, Wimbledon and more. Tell me the event and who is going.',
     canonical: '/sports',
   });
 });

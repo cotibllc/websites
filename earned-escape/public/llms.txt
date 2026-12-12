@@ -23,21 +23,23 @@ Earned Escape plans trips around how you travel: family cruises, theme park vaca
 
 - [Royal Caribbean (/royal-caribbean)](https://earnedescape.agency/royal-caribbean): Cruise planning shaped by firsthand sailings, from family staterooms to premium suites. Tips on stateroom selection, cruise classes, and itinerary planning.
 
+### Theme parks
+
+- [Theme parks (/theme-parks)](https://earnedescape.agency/theme-parks): Theme park trips planned so your family shows up with nothing left to figure out. Trips booked through my suppliers are planned at no extra fee.
+
 ### Sports events
 
-- [Sports Event Packages (/sports)](https://earnedescape.agency/sports): Sports event travel packages through Roadtrips, including the Rose Bowl, Super Bowl, Daytona 500, Masters, Kentucky Derby, Indy 500, Monaco Grand Prix, Women's World Cup, Wimbledon, British Open, and Ryder Cup. Dates and from prices per person, double occupancy, subject to change, as shown on roadtrips.com and checked October 18, 2026. Quotes start at /plan.
+- [Sports Event Travel (/sports)](https://earnedescape.agency/sports): Trips planned around sports events, including the Super Bowl, Daytona 500, Masters, Kentucky Derby, Indy 500, Monaco Grand Prix, Women's World Cup, Wimbledon, British Open, and Ryder Cup. Dates and from prices per person, double occupancy, subject to change, from the supplier's public pages, checked December 12, 2026. Masters tickets are sold only by the tournament. Planning calls start at /plan.
+
+### Universal Orlando
+
+- [Universal Orlando (/universal)](https://earnedescape.agency/universal): Vacation planning for Universal Orlando and the new Epic Universe theme park, featuring hotel recommendations and park strategy.
 
 ### Asia
 
 - [China (/china)](https://earnedescape.agency/china): Can Americans visit China without a visa? Yes, for up to 10 days, if you fly on to a third country or region. How China's 240-hour transit works for US passports, when you need a tourist visa instead, and the payment, phone and arrival steps to sort first, plus a free printable China entry checklist by email. Facts last checked October 18, 2026. Planning calls start at /plan.
 
-### Theme parks
-
-- [Theme parks (/theme-parks)](https://earnedescape.agency/theme-parks): Theme park trip planning hub. Each destination has its own section and planning page. Trips booked through my suppliers are planned at no extra fee.
-- [Universal Orlando (/universal)](https://earnedescape.agency/universal): Vacation planning for Universal Orlando and the new Epic Universe theme park, featuring hotel recommendations and park strategy.
-
 ### Disney
 
 - [Disney Cruise Line (/disney-cruise-line)](https://earnedescape.agency/disney-cruise-line): Disney Cruise Line planning for families and multigenerational groups. Details on ships (like the Disney Fantasy), onboard rotations, and how to tell if DCL fits your family.
 - [Walt Disney World (/disney-world)](https://earnedescape.agency/disney-world): Walt Disney World planning guide. Recommends a resort-first layout, rope drop strategies, selective Lightning Lane usage, and monorail resort insights.
-

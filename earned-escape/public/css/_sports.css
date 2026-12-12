@@ -1,12 +1,34 @@
 /* ===========================
-   /sports: Roadtrips event packages
-   One focal idea: a printed race card of event dates.
+   /sports (Chuck approved the reframe Dec 12, 2026).
+   Reference: the printed race-day program card handed out at the track.
+   Cream stock, plain serif headings, small tabular dates and prices, one
+   plum rule between rows. The race card is the one strong object.
+   No eyebrows, chips, numbering, gradients, shadows or rounded cards.
    =========================== */
 
+.sports-page main { background: var(--warm-bg); color: var(--navy-deep); }
+.sports-page main h1,
+.sports-page main h2,
+.sports-page main h3 { text-wrap: balance; }
+.sports-page main p { text-wrap: pretty; }
+
+.sports-page main .btn {
+  justify-content: center;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sports-page main .btn:focus-visible { outline: 3px solid var(--navy-deep); outline-offset: 4px; }
+.sports-page main .btn:active { background: var(--gold-pale); border-color: var(--gold-pale); }
+
+/* Hero: one sentence, set large, left aligned */
 .sports-hero {
-  background: linear-gradient(160deg, var(--ink) 0%, #1f1035 55%, var(--navy-deep) 100%);
-  padding: 140px var(--section-pad-x) 72px;
-  color: var(--white);
+  background: var(--warm-bg);
+  color: var(--navy-deep);
+  padding: 148px var(--section-pad-x) 88px;
 }
 
 .sports-hero__inner {
@@ -15,59 +37,123 @@
 }
 
 .sports-hero__headline {
-  font-size: clamp(36px, 5.5vw, 72px);
-  font-weight: 500;
-  line-height: 1.06;
-  color: var(--white);
-  margin-bottom: 24px;
-  max-width: 22ch;
-}
-
-.sports-hero__headline em {
-  color: var(--gold);
+  font: 500 clamp(40px, 5.2vw, 68px)/1.06 var(--font-display);
+  letter-spacing: 0;
+  color: var(--navy-deep);
+  max-width: 17ch;
+  margin: 0 0 28px;
 }
 
 .sports-hero__sub {
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.75;
-  color: rgba(248, 245, 238, 0.82);
-  max-width: 52ch;
-  margin-bottom: 32px;
-}
-
-/* Race card */
-.sports-card {
-  background: var(--warm-bg);
-  padding: var(--section-pad-y) var(--section-pad-x);
-}
-
-.sports-card__inner {
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.sports-card__header {
-  max-width: 64ch;
-  margin-bottom: 40px;
-}
-
-.sports-card .section-eyebrow {
-  color: var(--purple);
-  opacity: 1;
-}
-
-.sports-card__headline {
-  font-size: clamp(30px, 3.5vw, 46px);
+  font: 400 18px/1.65 var(--font-body);
   color: var(--navy-deep);
-  line-height: 1.1;
-  margin-bottom: 18px;
+  max-width: 52ch;
+  margin: 0;
 }
 
+.sports-hero__booking {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 36px;
+}
+
+.sports-hero__call {
+  font: 400 14px/1.5 var(--font-body);
+  margin: 0;
+}
+
+/* Sections: one page of the program each, split by a plum hairline */
+.sports-sec {
+  background: var(--warm-bg);
+  padding: 0 var(--section-pad-x) 88px;
+  scroll-margin-top: 76px;
+}
+
+.sports-sec__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid var(--navy-deep);
+}
+
+.sports-sec__head { max-width: 720px; margin-bottom: 40px; }
+
+.sports-sec h2 {
+  font: 500 clamp(28px, 3.2vw, 40px)/1.15 var(--font-display);
+  letter-spacing: 0;
+  color: var(--navy-deep);
+  margin: 0 0 16px;
+}
+
+.sports-sec__head p,
+.sports-sec__close {
+  font: 400 17px/1.7 var(--font-body);
+  color: var(--navy-deep);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.sports-sec__close { margin-top: 32px; }
+
+/* Scenes: lead on the left, the picture in words on the right */
+.sports-scenes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(81, 46, 95, 0.25);
+}
+
+.sports-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(81, 46, 95, 0.25);
+}
+
+.sports-scene__lead {
+  font: 500 24px/1.3 var(--font-display);
+  color: var(--navy-deep);
+  margin: 0;
+}
+
+.sports-scene__text {
+  font: 400 17px/1.7 var(--font-body);
+  color: var(--navy-deep);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* How it works */
+.sports-story__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+}
+
+.sports-story__headline { max-width: 12ch; }
+
+.sports-story__body {
+  font: 400 17px/1.7 var(--font-body);
+  color: var(--navy-deep);
+  max-width: 62ch;
+  margin: 0 0 18px;
+}
+
+.sports-story__takeaway {
+  font: 500 clamp(22px, 2.4vw, 28px)/1.35 var(--font-display);
+  color: var(--navy-deep);
+  max-width: 34ch;
+  margin: 32px 0 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--navy-deep);
+}
+
+/* Race card: the printed program, the one strong object on the page */
 .sports-card__note {
-  font-size: 15px;
-  line-height: 1.75;
-  color: rgba(8, 6, 24, 0.78);
+  font: 400 15px/1.7 var(--font-body);
 }
 
 .sports-card__list {
@@ -75,7 +161,7 @@
   margin: 0;
   padding: 0;
   background: #fff;
-  border: 1px solid rgba(201, 168, 76, 0.45);
+  border: 1px solid rgba(81, 46, 95, 0.35);
   border-top: 4px solid var(--navy-deep);
 }
 
@@ -85,12 +171,10 @@
   gap: 0 28px;
   align-items: start;
   padding: 26px 28px;
-  border-bottom: 1px solid rgba(201, 168, 76, 0.28);
+  border-bottom: 1px solid rgba(81, 46, 95, 0.25);
 }
 
-.sports-row:last-child {
-  border-bottom: 0;
-}
+.sports-row:last-child { border-bottom: 0; }
 
 .sports-row__date {
   display: flex;
@@ -101,50 +185,35 @@
 }
 
 .sports-row__day {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 500;
+  font: 500 26px/1.1 var(--font-display);
   color: var(--navy-deep);
-  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .sports-row__year {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--gold-dark);
-  margin-top: 4px;
-}
-
-.sports-row__sport {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 500 13px/1.4 var(--font-body);
   color: var(--navy-mid);
-  margin-bottom: 6px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 .sports-row__name {
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 500;
+  font: 500 clamp(22px, 2.4vw, 28px)/1.15 var(--font-display);
   color: var(--ink);
-  line-height: 1.15;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .sports-row__meta {
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(8, 6, 24, 0.72);
-  margin-bottom: 10px;
+  font: 400 14px/1.5 var(--font-body);
+  color: rgba(8, 6, 24, 0.75);
+  margin: 0 0 10px;
 }
 
 .sports-row__note {
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(8, 6, 24, 0.78);
+  font: 400 14px/1.65 var(--font-body);
+  color: rgba(8, 6, 24, 0.8);
   max-width: 54ch;
+  margin: 0;
 }
 
 .sports-row__note--flag {
@@ -158,27 +227,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  margin: 0;
 }
 
 .sports-row__from {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(8, 6, 24, 0.66);
+  font: 400 13px/1.4 var(--font-body);
+  color: rgba(8, 6, 24, 0.7);
 }
 
 .sports-row__amount {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 500;
+  font: 500 30px/1.1 var(--font-display);
   color: var(--navy-deep);
-  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .sports-row__basis {
-  font-size: 12px;
-  line-height: 1.45;
-  color: rgba(8, 6, 24, 0.66);
+  font: 400 12px/1.45 var(--font-body);
+  color: rgba(8, 6, 24, 0.7);
   max-width: 17ch;
   margin-top: 4px;
 }
@@ -192,76 +257,51 @@
 }
 
 .sports-card__more {
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(8, 6, 24, 0.78);
+  font: 400 15px/1.6 var(--font-body);
+  color: var(--navy-deep);
   max-width: 48ch;
+  margin: 0;
 }
 
-/* SPARK story */
-.sports-story {
-  background: var(--purple-pale);
-  padding: var(--section-pad-y) var(--section-pad-x);
-  border-top: 1px solid rgba(201, 168, 76, 0.25);
-}
-
-.sports-story__inner {
-  max-width: 64ch;
-  margin: 0 auto;
-}
-
-.sports-story .section-eyebrow {
-  color: var(--navy-mid);
-  opacity: 1;
-}
-
-.sports-story__headline {
-  font-size: clamp(30px, 3.5vw, 46px);
+/* Closing call and disclosures */
+.sports-close__body {
+  font: 400 17px/1.7 var(--font-body);
   color: var(--navy-deep);
-  line-height: 1.1;
-  margin-bottom: 24px;
+  max-width: 62ch;
+  margin: 0 0 28px;
 }
 
-.sports-story__headline em {
-  color: var(--navy-mid);
-}
-
-.sports-story__body {
-  font-size: 16px;
-  line-height: 1.8;
-  color: rgba(8, 6, 24, 0.82);
-  margin-bottom: 18px;
-}
-
-.sports-story__takeaway {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-style: italic;
+.sports-close__disclosure {
+  font: 400 14px/1.6 var(--font-body);
   color: var(--navy-deep);
-  line-height: 1.35;
-  margin: 28px 0;
-}
-
-.sports-story__disclosure {
-  font-size: 13px;
-  line-height: 1.6;
-  color: rgba(8, 6, 24, 0.75);
-  margin-top: 36px;
+  max-width: 72ch;
+  margin: 40px 0 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(81, 46, 95, 0.2);
+  border-top: 1px solid rgba(81, 46, 95, 0.25);
 }
 
-.sports-story__fine {
-  font-size: 12px;
-  line-height: 1.6;
-  color: rgba(8, 6, 24, 0.66);
-  margin-top: 10px;
+.sports-close__fine {
+  font: 400 13px/1.6 var(--font-body);
+  color: rgba(8, 6, 24, 0.75);
+  max-width: 72ch;
+  margin: 10px 0 0;
+}
+
+@media (max-width: 900px) {
+  .sports-scene,
+  .sports-story__inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sports-story__headline { max-width: none; }
 }
 
 @media (max-width: 720px) {
-  .sports-hero {
-    padding: 116px var(--section-pad-x) 56px;
-  }
+  .sports-hero { padding: 116px var(--section-pad-x) 56px; }
+
+  .sports-sec { padding-bottom: 64px; }
+  .sports-sec__inner { padding-top: 40px; }
 
   .sports-row {
     grid-template-columns: 1fr;
@@ -279,9 +319,7 @@
     margin-bottom: 14px;
   }
 
-  .sports-row__day {
-    font-size: 22px;
-  }
+  .sports-row__day { font-size: 22px; }
 
   .sports-row__price {
     text-align: left;
@@ -290,7 +328,5 @@
     min-width: 0;
   }
 
-  .sports-row__basis {
-    max-width: none;
-  }
+  .sports-row__basis { max-width: none; }
 }

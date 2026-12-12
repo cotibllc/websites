@@ -55,7 +55,6 @@ If you prefer environment variables instead of editing the config directly, this
 - `CONSULTATION_URL` (defaults to internal `/plan` page)
 - `RC_GUIDE_URL`
 - `DISNEY_GUIDE_URL`
-- `UNIVERSAL_PAGE_URL`
 - `FACEBOOK_URL`
 - `TIKTOK_URL`
 - `RESEND_API_KEY` (for /plan form emails)
