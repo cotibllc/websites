@@ -25,14 +25,16 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
+# Gemini Apps grounding (and Gemini training). Allowed by Chuck, Nov 29, 2026.
+# Does not affect Google Search, AI Overviews or AI Mode (those use Googlebot).
+User-agent: Google-Extended
+Allow: /
+
 # --- AI training crawlers: blocked ---
 User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Applebot-Extended
@@ -89,4 +91,4 @@ Allow: /
 Disallow: /cdn-cgi/
 Disallow: /api/
 
-Sitemap: https://cotib.com/sitemap.xml
+Sitemap: https://www.cotib.com/sitemap.xml

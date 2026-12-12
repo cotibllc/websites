@@ -98,7 +98,7 @@ test('robots.txt keeps crawlers out of /cdn-cgi/ and /api/ and names the sitemap
   const lastStar = txt.slice(txt.lastIndexOf('User-agent: *'));
   assert.match(lastStar, /^Disallow: \/cdn-cgi\/$/m);
   assert.match(lastStar, /^Disallow: \/api\/$/m);
-  assert.match(txt, /^Sitemap: https:\/\/cotib\.com\/sitemap\.xml$/m);
+  assert.match(txt, /^Sitemap: https:\/\/www\.cotib\.com\/sitemap\.xml$/m);
 });
 
 test('bad, empty or garbled DTNT links get a 4xx page, never a 5xx', async () => {
