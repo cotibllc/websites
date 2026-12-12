@@ -1,8 +1,139 @@
 {% extends "layout/base.njk" %}
 
+{# Homepage reframe (Chuck approved Dec 12, 2026). Design reference: the paper
+   itinerary folder a careful travel agent hands you. Cream stock, plain serif
+   headings, one plum accent, every block laid out like an itinerary entry:
+   a short lead in the left column, the detail on the right. No eyebrows,
+   chips or numbering. #}
+{% set footerPlanningLabelResources = "Tell me about your trip" %}
+{% set footerPlanningLabelConnect = "Tell me about your trip" %}
+
 {% block content %}
-  {% include "partials/hero.njk" %}
-  {% include "partials/pathways.njk" %}
-  {% include "partials/about.njk" %}
-  {% include "partials/trust.njk" %}
+<section class="home-hero" id="hero" aria-labelledby="hero-heading">
+  <div class="home-hero__inner">
+    <div class="home-hero__note">
+      <h1 class="home-hero__headline" id="hero-heading">Show up with nothing left to figure out.</h1>
+      <p class="home-hero__body">Tell me who is going and how you want the trip to feel. I handle the parts that need handling, and you choose.</p>
+      <p class="home-hero__fee">Trips booked through my suppliers are planned at no extra fee.</p>
+      <div class="home-hero__booking">
+        <a href="{{ site.links.consultation }}" class="btn btn--gold">Tell me about your trip</a>
+        <p class="home-hero__call">A 30 minute call. No pressure.</p>
+      </div>
+    </div>
+    <figure class="home-hero__scene">
+      <picture>
+        <source type="image/webp" srcset="/images/photos/utopia-home-1200.webp 1200w, /images/photos/utopia-home-2000.webp 2000w" sizes="(max-width: 899px) 100vw, 60vw">
+        <img src="/images/photos/utopia-home-2000.jpg" width="2000" height="1066"
+          alt="A cruise ship at the pier under a blue sky, photographed by Chuck"
+          fetchpriority="high">
+      </picture>
+      <figcaption class="home-hero__caption">A photo from my own trip.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="home-sec" id="scenes" aria-labelledby="scenes-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="scenes-heading">What this looks like</h2>
+      <p>These are pictures of what the trip can be, not client stories. Tell me which one is closest to yours.</p>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">The family trip</h3>
+        <div class="entry__body"><p>Everyone in your group has a cabin that works, and they are close together. Dinner is not a debate. The teenagers have their space and the grandparents have their pace. You are not the one holding the plan.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The honeymoon</h3>
+        <div class="entry__body"><p>It is the first 48 hours after the wedding. You spent months carrying the wedding. The room category is right, the transfer is waiting, and there is a backup plan you never have to think about.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The milestone</h3>
+        <div class="entry__body"><p>An anniversary or a birthday that deserves more than a reservation. The big day has a plan, and you chose where the extra money goes.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The event weekend</h3>
+        <div class="entry__body"><p>You are going for the game or the event. The trip around it fits together, and getting there is not the stressful part. <a href="/sports" class="home-link">Sports events</a></p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The far-off trip</h3>
+        <div class="entry__body"><p>Europe or Asia, somewhere you have never been. The day-by-day is laid out and the details are handled. <a href="/china" class="home-link">China</a></p></div>
+      </div>
+    </div>
+    <p class="home-sec__close">Not on the list? Tell me about it. I plan family trips, <a href="/theme-parks" class="home-link">theme park trips</a>, cruises, event weekends, Europe and Asia.</p>
+  </div>
+</section>
+
+<section class="home-sec" id="handoff" aria-labelledby="handoff-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="handoff-heading">I handle the parts that need handling, and you choose.</h2>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">What I handle</h3>
+        <div class="entry__body"><p>The booking, the cabin or room category, transfers, timing, and backup plans. I stay in touch as the trip comes together, so one person knows why you picked what you picked.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">What you choose</h3>
+        <div class="entry__body"><p>The feel of the trip, where the extra money is worth it, and the final call on every option I bring you. You make the call.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">The fee</h3>
+        <div class="entry__body"><p>Trips booked through my suppliers are planned at no extra fee. For a cruise, I book at the cruise line's own fare.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">After you book</h3>
+        <div class="entry__body"><p>I can watch for price changes that qualify and tell you what is worth changing before you sail. What you can do depends on the cruise and its terms.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec" id="decision" aria-labelledby="decision-heading">
+  <div class="home-sec__inner">
+    <header class="home-sec__head">
+      <h2 id="decision-heading">One decision, so you can see how it works</h2>
+      <p>Here is one choice I handle on a family cruise, so you can see what you would be handing off.</p>
+    </header>
+    <div class="entries">
+      <div class="entry">
+        <h3 class="entry__lead">The question</h3>
+        <div class="entry__body"><p>Does everyone need a balcony? Two balconies cost a lot. If the teenagers will not use one, an inside cabin across the hall can be the better call. I check ages, cabin locations and the cruise line's booking rules before I suggest it.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">From my own family cruises</h3>
+        <div class="entry__body"><p>On one trip we booked two linked cabins with windows that looked over the ship's indoor park. They were plenty, because we spent our time out on the ship. On another, our cabin felt roomier. Layout, price and how much time you will spend in the room are all part of the call.</p></div>
+      </div>
+      <div class="entry">
+        <h3 class="entry__lead">What you get</h3>
+        <div class="entry__body"><p>I bring you the options with the price and the trade-off for each. You decide whether a balcony, more space or a linked cabin is worth it for your group.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec" id="your-guide" aria-labelledby="guide-heading">
+  <div class="home-sec__inner home-guide">
+    <figure class="home-guide__photo">
+      <img src="/images/photos/chuck-cruise-deck.webp" width="750" height="1000"
+        alt="Chuck on an outdoor cruise-ship deck with the sea behind him" loading="lazy" decoding="async">
+      <figcaption>Out on deck on one of my cruises.</figcaption>
+    </figure>
+    <div class="home-guide__text">
+      <h2 id="guide-heading">Your guide</h2>
+      <p>I'm Chuck. I have traveled alone, with my wife, and with my family. I have cruised Alaska and toured China. I bring that to every detail we plan.</p>
+      <p class="home-guide__credit">Chuck Betancourt, Independent Advisor, Earned Escape</p>
+      <a href="/about" class="home-link home-guide__more">More about Chuck</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec home-close" id="closing" aria-labelledby="closing-heading">
+  <div class="home-sec__inner">
+    <h2 id="closing-heading">Ready to talk it through?</h2>
+    <p>Tell me about the trip you have in mind. We will take 30 minutes, with no pressure, and you will leave knowing what I would handle and what you would choose.</p>
+    <a href="{{ site.links.consultation }}" class="btn btn--gold">Tell me about your trip</a>
+  </div>
+</section>
 {% endblock %}

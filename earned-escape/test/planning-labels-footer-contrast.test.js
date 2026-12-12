@@ -71,7 +71,9 @@ function planLinks(html) {
 }
 
 // Pages where the shared footer and CTA strip take the ship label.
-const SHIP_SHARED = ['/', '/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/guide', '/privacy', '/showcase'];
+// The homepage left this list on Dec 12, 2026 (reframe): its footer reads
+// "Tell me about your trip", locked in homepage-reframe.test.js.
+const SHIP_SHARED = ['/royal-caribbean', '/disney-cruise-line', '/about', '/compliance', '/guide', '/privacy', '/showcase'];
 // Pages that keep their current shared footer and CTA strip labels.
 const KEEP_SHARED = {
   '/china': 'China',

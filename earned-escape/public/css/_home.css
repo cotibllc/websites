@@ -1,0 +1,231 @@
+/* Homepage (Chuck approved the reframe Dec 12, 2026).
+   Reference: the paper itinerary folder a careful travel agent hands you.
+   Cream stock, plain serif headings, one plum accent, hairline rules, and
+   every block set like an itinerary entry: lead on the left, detail on the
+   right. No eyebrows, chips, numbering, shadows or rounded cards. */
+
+.home main { background: var(--warm-bg); color: var(--navy-deep); }
+
+.home h1, .home h2, .home h3 { text-wrap: balance; }
+.home main p { text-wrap: pretty; }
+
+/* Hero: headline and one sentence beside the trip photo */
+.home-hero {
+  background: var(--warm-bg);
+  color: var(--navy-deep);
+  letter-spacing: 0;
+}
+
+.home-hero__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 148px var(--section-pad-x) 88px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: end;
+}
+
+.home-hero__headline {
+  font: 500 clamp(40px, 4.6vw, 60px)/1.08 var(--font-display);
+  letter-spacing: 0;
+  color: var(--navy-deep);
+  max-width: 13ch;
+  margin: 0 0 28px;
+}
+
+.home-hero__body {
+  font: 400 18px/1.65 var(--font-body);
+  max-width: 40ch;
+  margin: 0 0 20px;
+}
+
+.home-hero__fee {
+  font: 600 15px/1.6 var(--font-body);
+  max-width: 40ch;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--navy-deep);
+}
+
+.home-hero__booking {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 36px;
+}
+
+.home-hero__call {
+  font: 400 14px/1.5 var(--font-body);
+  margin: 0;
+}
+
+.home-hero__scene { margin: 0; }
+
+.home-hero__scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.home-hero__caption {
+  margin: 12px 0 0;
+  font: 400 13px/1.5 var(--font-body);
+}
+
+/* Buttons on the homepage: sentence case, one size */
+.home main .btn {
+  justify-content: center;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home main .btn:focus-visible { outline: 3px solid var(--navy-deep); outline-offset: 4px; }
+.home main .btn:active { background: var(--gold-pale); border-color: var(--gold-pale); }
+
+/* Sections: one page of the folder each, split by a hairline */
+.home-sec {
+  padding: 0 var(--section-pad-x) 88px;
+  letter-spacing: 0;
+  scroll-margin-top: 76px;
+}
+
+.home-sec__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid var(--navy-deep);
+}
+
+.home-sec__head { max-width: 720px; margin-bottom: 40px; }
+
+.home-sec h2 {
+  font: 500 clamp(28px, 3.2vw, 40px)/1.15 var(--font-display);
+  letter-spacing: 0;
+  margin: 0 0 16px;
+}
+
+.home-sec__head p,
+.home-sec__close,
+.home-guide__text p,
+.home-close p {
+  font: 400 17px/1.7 var(--font-body);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Itinerary entries: lead on the left, detail on the right */
+.entries { border-top: 1px solid rgba(81, 46, 95, 0.25); }
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(81, 46, 95, 0.25);
+}
+
+.entry__lead {
+  font: 500 22px/1.3 var(--font-display);
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.entry__body p {
+  font: 400 16px/1.75 var(--font-body);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.home-sec__close { margin-top: 28px; }
+
+.home-link {
+  color: var(--navy-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.home-link:hover { text-decoration-thickness: 2px; color: var(--navy-mid); }
+.home-link:focus-visible { outline: 2px solid var(--navy-deep); outline-offset: 4px; }
+
+/* Your guide: Chuck's photo beside his short story */
+.home-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.home-guide__photo { margin: 0; max-width: 340px; }
+
+.home-guide__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.home-guide__photo figcaption {
+  margin-top: 10px;
+  font: 400 13px/1.5 var(--font-body);
+}
+
+.home-guide__text p { margin-bottom: 16px; }
+
+.home-guide .home-guide__credit {
+  font: 600 14px/1.5 var(--font-body);
+  margin: 24px 0 8px;
+}
+
+.home-guide__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* Closing call */
+.home-close .home-sec__inner { border-top-width: 2px; }
+.home-close p { margin-bottom: 28px; }
+
+/* Homepage nav: solid plum bar over the cream page */
+.home .site-nav { background: var(--navy-deep); }
+.home .nav-inner { height: 76px; }
+.home .nav-logo { display: flex; }
+.home .nav-logo__img { height: 62px; }
+.home .nav-link { color: var(--white); letter-spacing: 0; }
+
+@media (max-width: 899px) {
+  .home-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 124px;
+    padding-bottom: 64px;
+  }
+  .home-hero__headline { max-width: 16ch; }
+}
+
+@media (max-width: 767px) {
+  .home-hero__inner { padding-top: 108px; padding-bottom: 48px; gap: 32px; }
+  .home-hero__body { font-size: 17px; }
+  .home-hero__booking { flex-direction: column; align-items: stretch; margin-top: 28px; }
+  .home-hero__scene img { aspect-ratio: 3 / 2; object-position: 55% 50%; }
+  .home-sec { padding-bottom: 56px; }
+  .home-sec__inner { padding-top: 40px; }
+  .home-sec__head { margin-bottom: 28px; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 22px 0; }
+  .entry__lead { font-size: 20px; }
+  .home-guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .home-guide__photo { max-width: 260px; }
+  .home-close .btn { width: 100%; }
+}
