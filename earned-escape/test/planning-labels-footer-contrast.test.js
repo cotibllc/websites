@@ -77,10 +77,10 @@ const SHIP_SHARED = ['/royal-caribbean', '/disney-cruise-line', '/about', '/comp
 // Pages that keep their current shared footer and CTA strip labels.
 // /sports left this list on Dec 12, 2026 (reframe, Chuck overrode the Dec 7
 // ruling): every planning link there reads "Tell me about your trip", locked
-// in sports-reframe.test.js.
+// in sports-reframe.test.js. The theme parks hub left the same day (reframe,
+// Option A), locked in theme-parks-reframe.test.js.
 const KEEP_SHARED = {
   '/china': 'China',
-  '/theme-parks': 'theme parks hub',
   '/disney-world': 'Disney World (theme park)',
   '/universal': 'Universal (theme park)',
 };

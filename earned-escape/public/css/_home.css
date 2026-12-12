@@ -198,6 +198,11 @@
 .home-close .home-sec__inner { border-top-width: 2px; }
 .home-close p { margin-bottom: 28px; }
 
+/* Theme parks hub (Chuck approved Option A, Dec 12, 2026): the same folder,
+   with a text-only cover. No park or supplier imagery on this page. */
+.home-hero--text .home-hero__inner { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+.home-hero--text .home-hero__headline { max-width: 18ch; }
+
 /* Homepage nav: solid plum bar over the cream page */
 .home .site-nav { background: var(--navy-deep); }
 .home .nav-inner { height: 76px; }

@@ -175,9 +175,9 @@ router.get('/disney-cruise-line', (req, res) => {
 router.get('/theme-parks', (req, res) => {
   res.render('pages/theme-parks.njk', {
     site,
-    bodyClass: 'dest-page',
-    title: 'Theme Park Planning | Earned Escape',
-    description: 'Theme park trip planning with Earned Escape. Choose a destination to see how Chuck helps families plan it.',
+    bodyClass: 'home theme-parks-page',
+    title: 'Theme Park Trips | Show up with nothing left to figure out',
+    description: 'Theme park trips planned so your family shows up with nothing left to figure out. Trips booked through my suppliers are planned at no extra fee.',
     canonical: '/theme-parks',
   });
 });
