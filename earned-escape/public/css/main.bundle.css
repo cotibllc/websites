@@ -240,23 +240,36 @@ em {
   left: 0;
   right: 0;
   z-index: 100;
-  transition: background-color var(--transition-base), backdrop-filter var(--transition-base), border-color var(--transition-base);
   border-bottom: 1px solid transparent;
 }
 
-/* Ensure legibility on destination pages by giving the nav a dark blurred background from scroll position 0 */
-.dest-page .site-nav {
+/* Ensure legibility on destination pages by giving the nav a dark blurred background from scroll position 0.
+   The tint and blur live on a ::before layer, not on .site-nav itself.
+   backdrop-filter (like filter or transform) makes an element the containing
+   block for position: fixed descendants, which trapped the fixed mobile
+   .nav-menu inside the 100px bar and clipped its links. */
+.site-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px 0; /* reach under the 1px bottom border */
+  border-bottom: 1px solid transparent; /* drawn here: a z-index -1 layer paints over the nav's own border */
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color var(--transition-base), backdrop-filter var(--transition-base), border-color var(--transition-base);
+}
+
+.dest-page .site-nav::before {
+  border-bottom-color: rgba(201, 168, 76, 0.12);
   background-color: rgba(81, 46, 95, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: rgba(201, 168, 76, 0.12);
 }
 
-.site-nav.scrolled {
+.site-nav.scrolled::before {
+  border-bottom-color: rgba(201, 168, 76, 0.12);
   background-color: rgba(81, 46, 95, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: rgba(201, 168, 76, 0.12);
 }
 
 .nav-inner {
