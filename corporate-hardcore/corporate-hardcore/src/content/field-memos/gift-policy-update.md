@@ -16,4 +16,4 @@ The company store is currently out of stock.
 
 ---
 
-*Field Memo 07, Holiday Gift Policy Update · Now in Effect, on file:* [YouTube Shorts](https://youtube.com/shorts/pGs50E0-8Vk) · [TikTok](https://www.tiktok.com/@corphardcore/video/7718050013993012494) · [X](https://x.com/corphardcore/status/2131392196557296007)
+*Field Memo 07, Holiday Gift Policy Update · Now in Effect, on file:* [YouTube Shorts](https://youtube.com/shorts/pGs50E0-8Vk) · [TikTok](https://www.tiktok.com/@corphardcore/video/7718050013993012494) · [Instagram Reels](https://www.instagram.com/reel/Dgz660VPnun/) · [X](https://x.com/corphardcore/status/2131392196557296007)
