@@ -1,7 +1,7 @@
 {
   "title": "China Entry Checklist (US passport)",
-  "gateBlurb": "Heading to China on a US passport? Get my printable entry checklist: the 240-hour transit I used in August, the tourist visa I used in January, plus payments, phone and arrival, each with the official link to check it.",
-  "gateBlurbHtml": "Heading to China on a US passport? Get my printable entry checklist: the 240-hour transit I used in August, the tourist visa I used in January, plus payments, phone and arrival, each with the official link to check it.",
+  "gateBlurb": "Heading to China on a US passport? Get my printable entry checklist: the 240-hour transit I used in August 2025, the tourist visa I used in January and August 2026, plus payments, phone and arrival, each with the official link to check it.",
+  "gateBlurbHtml": "Heading to China on a US passport? Get my printable entry checklist: the 240-hour transit I used in August 2025, the tourist visa I used in January and August 2026, plus payments, phone and arrival, each with the official link to check it.",
   "intro": [
     {
       "html": "<strong>Rules change; verify with NIA and your airline before you fly.</strong>",
@@ -21,8 +21,8 @@
       "heading": "1. Pick your entry route",
       "intro": [
         {
-          "html": "I've done both: the 240-hour transit in August 2026 and a tourist visa in January 2026.",
-          "text": "I've done both: the 240-hour transit in August 2026 and a tourist visa in January 2026."
+          "html": "I've done both: the 240-hour transit in August 2025, and a tourist visa in January 2026 and August 2026.",
+          "text": "I've done both: the 240-hour transit in August 2025, and a tourist visa in January 2026 and August 2026."
         }
       ],
       "items": [
@@ -240,8 +240,8 @@
           "sub": []
         },
         {
-          "html": "Trains: register on China Railway's English 12306 site with your passport and finish the real-name check before you travel. I rode high-speed rail business class Xi'an to Chongqing in January and Chongqing to Chengdu in August; at main stations it includes a waiting lounge and staff guidance. <a href=\"https://kyfw.12306.cn/otn/gonggao/railwayService.html\">China Railway service</a> <a href=\"https://www.12306.cn/en/register.html\">12306 register</a> | <a href=\"https://www.12306.cn/en/faq.html\">12306 FAQ</a>",
-          "text": "Trains: register on China Railway's English 12306 site with your passport and finish the real-name check before you travel. I rode high-speed rail business class Xi'an to Chongqing in January and Chongqing to Chengdu in August; at main stations it includes a waiting lounge and staff guidance. [China Railway service](https://kyfw.12306.cn/otn/gonggao/railwayService.html) [12306 register](https://www.12306.cn/en/register.html) | [12306 FAQ](https://www.12306.cn/en/faq.html)",
+          "html": "Trains: register on China Railway's English 12306 site with your passport and finish the real-name check before you travel. I rode high-speed rail business class on all three of my China trips, including Xi'an to Chongqing in January 2026 and Chongqing to Chengdu in August 2026; at main stations it includes a waiting lounge and staff guidance. <a href=\"https://kyfw.12306.cn/otn/gonggao/railwayService.html\">China Railway service</a> <a href=\"https://www.12306.cn/en/register.html\">12306 register</a> | <a href=\"https://www.12306.cn/en/faq.html\">12306 FAQ</a>",
+          "text": "Trains: register on China Railway's English 12306 site with your passport and finish the real-name check before you travel. I rode high-speed rail business class on all three of my China trips, including Xi'an to Chongqing in January 2026 and Chongqing to Chengdu in August 2026; at main stations it includes a waiting lounge and staff guidance. [China Railway service](https://kyfw.12306.cn/otn/gonggao/railwayService.html) [12306 register](https://www.12306.cn/en/register.html) | [12306 FAQ](https://www.12306.cn/en/faq.html)",
           "sub": []
         },
         {

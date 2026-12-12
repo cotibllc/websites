@@ -250,9 +250,10 @@ router.get('/china', (req, res) => {
     guide: getGuide('china'),
     checklist: chinaChecklist.data,
     bodyClass: 'dest-page china-page',
-    // Copy source: EE Marketing page.md (ee-china-copy-2026-10).
-    title: "China's 240-Hour Visa-Free Transit Explained | Earned Escape",
-    description: "Yes, for up to 10 days, if you fly on to a third country or region. How China's 240-hour transit works for US passports, and when you need a tourist visa.",
+    // Reframe locked Dec 12, 2026 (experience first). Entry-rule copy source:
+    // EE Marketing page.md (ee-china-copy-2026-10).
+    title: 'Great Wall and Terracotta Warriors | Earned Escape',
+    description: 'Walk the Great Wall, then ride business class to see the Terracotta Warriors up close. Trips booked through my suppliers are planned at no extra fee.',
     canonical: '/china',
   });
 });
