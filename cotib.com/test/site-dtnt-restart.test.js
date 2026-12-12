@@ -190,3 +190,14 @@ test('sitemap.xml lists only www.cotib.com URLs, includes /do-the-next-thing/res
   assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, locs.length);
   assert.match(xml.split('<url>').find((u) => u.includes('<loc>https://www.cotib.com/do-the-next-thing</loc>')), /<lastmod>2026-12-11<\/lastmod>/);
 });
+
+test('byline link has a hover state: .byline a:hover sets color cyan and a thicker underline (VE F1)', () => {
+  const css = read('dtnt/dtnt.css');
+  assert.match(css, /--cyan-400:\s*#[0-9a-f]{6};/i);
+  const rule = css.match(/\.byline a:hover\s*\{([^}]*)\}/);
+  assert.ok(rule, '.byline a:hover rule is present');
+  assert.match(rule[1], /color:\s*var\(--cyan-400\)\s*;/);
+  assert.match(rule[1], /text-decoration-thickness:\s*2px\s*;/);
+  assert.ok(css.indexOf('.byline a {') < rule.index, 'hover rule comes after the resting .byline a rule');
+  for (const f of ['do-the-next-thing/restart.html', 'do-the-next-thing.html']) assert.match(read(f), /<p class="byline">By <a href="\/about">Charles Betancourt<\/a>/, f);
+});
