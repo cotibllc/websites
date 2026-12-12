@@ -60,7 +60,7 @@ test('the banner links to it', () => {
 });
 
 test('every site page footer links to it, next to Cookie choices (the QuickBooks /privacy page is left alone)', async () => {
-  for (const p of ['/', '/services', '/ventures', '/about', '/contact', '/eula', '/connect', '/disconnect', '/do-the-next-thing', '/do-the-next-thing/privacy', '/website-privacy', '/no-such-page']) {
+  for (const p of ['/', '/services', '/ventures', '/about', '/contact', '/eula', '/connect', '/disconnect', '/do-the-next-thing', '/do-the-next-thing/privacy', '/do-the-next-thing/restart', '/website-privacy', '/no-such-page']) {
     const html = await (await realFetch(base + p)).text();
     assert.match(html, /<a href="\/website-privacy"[^>]*>Website privacy<\/a>\s*<button type="button" data-cookie-choices/, p);
   }
@@ -73,7 +73,7 @@ test('DTNT token pages do not link it (they have no Cookie choices either)', asy
 });
 
 test('it is in the sitemap', () => {
-  assert.match(read('sitemap.xml'), /<loc>https:\/\/cotib\.com\/website-privacy<\/loc>/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.cotib\.com\/website-privacy<\/loc>/);
 });
 
 test('the QuickBooks /privacy policy is left as it was', () => {

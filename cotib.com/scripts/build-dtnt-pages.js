@@ -1,11 +1,107 @@
 #!/usr/bin/env node
-// Writes the two static Do the Next Thing pages from the shared chrome in
+// Writes the three static Do the Next Thing pages from the shared chrome in
 // lib/dtnt/pages.js. Run after editing copy:  node scripts/build-dtnt-pages.js
 // Output is committed (www/ is served as is), so the deploy needs no step.
 const fs = require('fs');
 const path = require('path');
 const { page } = require('../lib/dtnt/pages');
+const { esc } = require('../lib/dtnt/emails');
 const { CONSENT_TEXT, MARKETING_CONSENT_TEXT } = require('../lib/dtnt/config');
+
+// ---------- AI-search markup shared by /do-the-next-thing and /restart ----------
+// Wording approved by Chuck Dec 11, 2026 (restart-page-ai-search-drafts-2026-11-29.md).
+// The Person and Organization nodes reuse the data already on the cotib.com
+// homepage and /about. PUBLISHED is the ship date; bump it when the page changes.
+const PUBLISHED = '2026-12-11';
+const PUBLISHED_LABEL = 'December 11, 2026';
+const BYLINE = 'By <a href="/about">Charles Betancourt</a>, 25+ years in IT leadership';
+const RESTART_URL = 'https://www.cotib.com/do-the-next-thing/restart';
+const RESTART_DESCRIPTION = "Missed a few days? Don't make up the gap. Paste one line into any AI chat, get one 10-minute move, and you're back in. No streak to lose.";
+
+const PERSON = {
+  '@type': 'Person',
+  '@id': 'https://www.cotib.com/about#charles',
+  name: 'Charles Betancourt',
+  alternateName: 'Chuck Betancourt',
+  url: 'https://www.cotib.com/about',
+  jobTitle: 'Fractional CTO & Principal Consultant',
+  description: '25+ years in IT leadership. Leads enterprise technology teams and runs his own businesses with AI.',
+  worksFor: { '@id': 'https://www.cotib.com/#org' },
+  sameAs: [
+    'https://www.linkedin.com/in/charles-b-technologist/',
+    'https://techleadshift.substack.com',
+    'https://www.youtube.com/@theitxp',
+  ],
+};
+const ORGANIZATION = { '@type': 'Organization', '@id': 'https://www.cotib.com/#org', name: 'COTIB LLC', url: 'https://www.cotib.com/' };
+
+// One list feeds both the visible Questions and the FAQPage markup, so they cannot drift apart.
+const RESTART_FAQ = [
+  { q: 'Should I make up the days I missed?', a: "No. Catching up turns your first day back into a punishment, and that's usually why people don't come back. Today only has to count. Tomorrow you do the next small move." },
+  { q: "What if it's been a month, not a few days?", a: 'Use the same line. Put the real gap in the brackets, "a month" or "since August." The longer the gap, the smaller the move should be. A smaller move is still real progress.' },
+  { q: 'What if starting is hard for me most days, like with ADHD?', a: "A lot of people find a small, timed step easier to start than a whole task. That's all this is. It isn't medical or mental-health advice and it doesn't replace a doctor or therapist. If getting started is hard most days, talk to someone qualified." },
+  { q: 'Do I need a paid AI account?', a: 'No. The line works in the free versions of ChatGPT, Claude, Gemini, or any AI chat app you can paste into.' },
+  { q: "What if I don't know what my next step is?", a: "Then this isn't the right tool yet. It assumes you already know the thing you stopped and just haven't gone back to it." },
+];
+
+// JSON.stringify output is always valid JSON; "<" is escaped so no text can close the script tag.
+const jsonLd = (graph) => `
+  <script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c')}
+  <\/script>`;
+
+const restartJsonLd = jsonLd([
+  {
+    '@type': 'Article',
+    '@id': `${RESTART_URL}#article`,
+    headline: 'Missed a few days? A 10-minute way back in (no streak to lose)',
+    description: RESTART_DESCRIPTION,
+    url: RESTART_URL,
+    mainEntityOfPage: RESTART_URL,
+    inLanguage: 'en-US',
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
+    author: { '@id': PERSON['@id'] },
+    publisher: { '@id': ORGANIZATION['@id'] },
+    isPartOf: { '@id': 'https://www.cotib.com/do-the-next-thing#webpage' },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${RESTART_URL}#faq`,
+    url: RESTART_URL,
+    mainEntity: RESTART_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  PERSON,
+  ORGANIZATION,
+]);
+
+// The only offer is the free tips at $0. The $24 and $37 versions are "Coming soon"
+// on the page, so they stay out of the markup (no Product, no ratings).
+const landingJsonLd = jsonLd([
+  {
+    '@type': 'WebPage',
+    '@id': 'https://www.cotib.com/do-the-next-thing#webpage',
+    url: 'https://www.cotib.com/do-the-next-thing',
+    name: 'Do the Next Thing',
+    description: 'Short coaching tips by email for the one small piece you keep putting off. Each tip gives one technique and a line to paste into your AI chat.',
+    inLanguage: 'en-US',
+    publisher: { '@id': ORGANIZATION['@id'] },
+    author: { '@id': PERSON['@id'] },
+    about: { '@id': 'https://www.cotib.com/do-the-next-thing#tips' },
+    hasPart: { '@id': `${RESTART_URL}#article` },
+  },
+  {
+    '@type': 'Service',
+    '@id': 'https://www.cotib.com/do-the-next-thing#tips',
+    name: 'Do the Next Thing free coaching tips',
+    serviceType: 'Email coaching tips',
+    description: 'Free email tips, one at a time: Tip 1 on confirm, Tip 2 on day 3, Tip 3 on day 7, bonus tip around day 14. Each names a stall, gives one technique and a line to paste into any AI chat app, and ends with one small thing to do today.',
+    provider: { '@id': ORGANIZATION['@id'] },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://www.cotib.com/do-the-next-thing#free' },
+  },
+  PERSON,
+  ORGANIZATION,
+]);
 
 const WWW = path.join(__dirname, '..', 'www');
 const TURNSTILE_SITE_KEY = '0x4AAAAAAC2VHJDJh24KBJBW'; // same widget as /contact
@@ -19,7 +115,7 @@ const landing = page({
   twitter: true,
   canonical: 'https://www.cotib.com/do-the-next-thing',
   headExtra: `
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="website">${landingJsonLd}
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`,
   bodyEnd: `
   <script src="/dtnt/signup.js" defer></script>`,
@@ -29,6 +125,7 @@ const landing = page({
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">a COTIB LLC product</p>
+          <p class="byline">${BYLINE}</p>
           <h1 id="title">Do the Next Thing</h1>
           <p class="sub">Missed a few days? Here's a 10-minute way back in.</p>
           <p class="lead">No streak to lose. Nothing to catch up on. One small move that puts you back in today.</p>
@@ -271,6 +368,138 @@ const landing = page({
     </section>`,
 });
 
+
+// ---------- /do-the-next-thing/restart: the page AI search answers quote ----------
+const restart = page({
+  analytics: true,
+  title: 'Missed a few days? A 10-minute way back in | COTIB LLC',
+  description: RESTART_DESCRIPTION,
+  ogTitle: 'Missed a few days? A 10-minute way back in (no streak to lose)',
+  twitter: true,
+  canonical: RESTART_URL,
+  headExtra: `
+  <meta property="og:type" content="article">${restartJsonLd}`,
+  main: `
+    <section class="hero restart-hero" aria-labelledby="title">
+      <div class="wrap">
+        <p class="eyebrow"><a href="/do-the-next-thing">Do the Next Thing</a> &middot; a COTIB LLC product</p>
+        <h1 id="title">Missed a few days? Here's a <span class="nobreak">10-minute</span> way back in.</h1>
+        <p class="sub">No streak to lose. Nothing to catch up on.</p>
+        <p class="byline">${BYLINE}</p>
+        <p class="lead">Don't try to make up the days you missed. Pick the thing you stopped, shrink today's work to one move you can finish in under 10 minutes, start a timer, and stop when it ends. That's the whole method. The rest of this page gives you a line that does the shrinking for you.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="line-title">
+      <div class="wrap split">
+        <div class="story">
+          <h2 id="line-title" class="h2-sm">The line to paste</h2>
+          <div class="ticks" aria-hidden="true"></div>
+          <p>Put this into ChatGPT, Claude, Gemini, or any AI chat app. Swap the [brackets] for your own words.</p>
+        </div>
+        <div>
+          <div class="paper sheet">
+            <div class="sheet-meta"><span>Paste this</span><span class="sheet-tag">Fill the brackets</span></div>
+            <blockquote class="prompt">I'm back on <span class="bracket">[the thing]</span> after <span class="bracket">[gap]</span> and I don't feel ready. Give me the lowest-bar version of today's work that still counts as real progress, doable in under 10 minutes. Tell me the move and the one thing I'll have when it's done.</blockquote>
+          </div>
+          <div class="timer-rule" aria-hidden="true">
+            <div class="bar"></div>
+            <div class="labels"><span>0</span><span>10 min</span></div>
+          </div>
+          <p class="after-sheet">You'll get one move back, and what you'll have when it's done. That's it. No plan, no catch-up schedule.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <h2 id="example-title" class="h2-sm">What it looks like</h2>
+        <p class="example-label">Example (illustrative, not a customer result)</p>
+        <div class="ticks" aria-hidden="true"></div>
+        <p class="example-task"><span class="who">You type:</span> "I'm back on my portfolio site after two weeks and I don't feel ready."</p>
+        <p class="example-response"><span class="who">A reply might be:</span> "Open the About page and rewrite its first sentence. Done means the new sentence is saved, even if it's rough."</p>
+        <p>Your reply will be different. That's fine. You only need one move.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="big-title">
+      <div class="wrap split-head">
+        <div class="section-head">
+          <h2 id="big-title">If the answer comes back too big</h2>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <div class="story">
+          <p>AI chat apps like to hand you a plan. If you get more than one move, or anything that needs research first, reply with this:</p>
+          <div class="tip-prompt"><code>Too big. Smaller. One move, under 10 minutes, no research.</code></div>
+          <p>Keep saying it until the move is small enough that you'd do it right now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="do-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="do-title">Then do it</h2>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <ol class="steps restart-steps">
+          <li><div>Paste the line and fill in the brackets.</div></li>
+          <li><div>Start a 10-minute timer.</div></li>
+          <li><div>Do the one move.</div></li>
+          <li><div>Stop when the timer ends, even if you want to keep going.</div></li>
+        </ol>
+        <p class="restart-after">That's day one back. It counts.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="streak-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="streak-title">Why there's no streak here</h2>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <p class="statement">A streak makes a missed day feel like you lost something. So after a gap, coming back means facing a zero, and a lot of people would rather not. Here there's nothing to reset. You stopped, now you're back, and today counts the same as any other day.</p>
+        <p class="restart-after">If you drift again next month, come back to this page. Same line, same 10 minutes.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Questions</h2>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <div class="qa">
+${RESTART_FAQ.map(({ q, a }) => `          <div class="qa-item">
+            <h3>${esc(q)}</h3>
+            <p>${esc(a)}</p>
+          </div>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="free restart-cta" aria-labelledby="email-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="email-title">Get the way back in by email</h2>
+          <div class="ticks" aria-hidden="true"></div>
+          <p>The free Do the Next Thing tips start with this exact line. Then a few more short ones come over two weeks: Tip 2 on day 3, Tip 3 on day 7, and a bonus tip around day 14. One email at a time. Unsubscribe any time.</p>
+          <a class="btn btn-primary" href="/do-the-next-thing#free">Send me the way back in (free)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="restart-author" aria-labelledby="author-title">
+      <div class="wrap">
+        <h2 id="author-title" class="h2-sm">About the author</h2>
+        <div class="ticks" aria-hidden="true"></div>
+        <p class="author-bio"><strong>Charles Betancourt, 25+ years in IT leadership.</strong> He spent his career leading enterprise technology teams and now runs his own businesses with AI. Do the Next Thing is a COTIB LLC product.</p>
+        <p class="updated">Updated <time datetime="${PUBLISHED}">${PUBLISHED_LABEL}</time></p>
+        <p class="restart-fine"><em>Not medical, mental-health, or financial advice. Not affiliated with or endorsed by OpenAI, Anthropic, or Google.</em></p>
+      </div>
+    </section>`,
+});
+
 const privacy = page({
   analytics: true,
   title: 'Privacy notice: Do the Next Thing | COTIB LLC',
@@ -339,4 +568,5 @@ const privacy = page({
 fs.mkdirSync(path.join(WWW, 'do-the-next-thing'), { recursive: true });
 fs.writeFileSync(path.join(WWW, 'do-the-next-thing.html'), landing);
 fs.writeFileSync(path.join(WWW, 'do-the-next-thing', 'privacy.html'), privacy);
-console.log('wrote www/do-the-next-thing.html and www/do-the-next-thing/privacy.html');
+fs.writeFileSync(path.join(WWW, 'do-the-next-thing', 'restart.html'), restart);
+console.log('wrote www/do-the-next-thing.html, www/do-the-next-thing/privacy.html and www/do-the-next-thing/restart.html');

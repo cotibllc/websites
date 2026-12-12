@@ -410,3 +410,32 @@ section.hero { border-top: 0; }
 .tip-prompt code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .95rem; line-height: 1.55; color: var(--text-100); }
 .tips-empty { padding: 2rem 0; border-top: 2px solid var(--text-100); max-width: 36rem; }
 .tips-foot { margin: 1rem 0 0; }
+
+/* ---------- Byline and the restart page (/do-the-next-thing/restart) ---------- */
+.byline { font-family: var(--font-mono); font-size: .86rem; color: var(--text-300); margin: 0 0 1.25rem; }
+.byline a { color: var(--text-100); }
+.byline a:hover { color: var(--cyan-400); text-decoration-thickness: 2px; }
+.eyebrow + .byline { margin-top: -.55rem; }
+.eyebrow a { color: inherit; text-decoration-thickness: 1px; }
+.eyebrow a:hover { color: var(--text-100); }
+.restart-hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); max-width: 17em; }
+.nobreak { white-space: nowrap; }
+.restart-hero .sub { color: var(--text-100); margin-bottom: .9rem; }
+.restart-hero .lead { max-width: 40rem; margin-top: 1.5rem; }
+.h2-sm + .ticks { margin-bottom: 1.25rem; }
+.sheet .prompt { border: 0; padding: 0; }
+.after-sheet { margin: 1.25rem 0 0; color: var(--text-300); }
+.example .h2-sm { margin-bottom: .5rem; }
+.example .who { display: block; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-400); margin-bottom: .25rem; }
+.example .example-response { margin-bottom: 1.5rem; }
+.restart-steps { max-width: 46rem; }
+.restart-after { margin: 1.5rem 0 0; max-width: 40rem; color: var(--text-100); }
+.statement { margin: 0; max-width: 44rem; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.35; color: var(--text-100); font-weight: 400; }
+.qa { margin-top: 2rem; max-width: 46rem; border-top: 2px solid var(--text-100); }
+.qa-item { padding: 1.4rem 0; border-bottom: 1px solid var(--ink-800); }
+.qa-item h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+.qa-item p { margin: 0; max-width: 40rem; }
+.restart-cta .btn { margin-top: .5rem; }
+.restart-author p { max-width: 40rem; }
+.restart-author .updated { font-family: var(--font-mono); font-size: .85rem; color: var(--text-400); }
+.restart-fine { font-size: .9rem; color: var(--text-400); }
