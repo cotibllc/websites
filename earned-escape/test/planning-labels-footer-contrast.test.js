@@ -120,7 +120,7 @@ for (const [p, name] of Object.entries(KEEP_SHARED)) {
 
 test('China, sports, theme park and compliance pages keep their own planning labels', async () => {
   const china = planLinks(await page('/china')).main;
-  assert.ok(china.length >= 2 && china.every((t) => t === 'Plan your China trip'), `china main: ${china}`);
+  assert.ok(china.length >= 2 && china.every((t) => t === 'Tell me about your trip'), `china main: ${china}`);
   const sports = planLinks(await page('/sports')).main;
   assert.ok(sports.length >= 3 && sports.every((t) => t === 'Request a Quote'), `sports main: ${sports}`);
   for (const p of ['/disney-world', '/universal']) {
