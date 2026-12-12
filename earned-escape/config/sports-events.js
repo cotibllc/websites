@@ -1,28 +1,16 @@
-// Roadtrips event packages shown on /sports.
-// Source of truth: roadtrips.com event pages, checked 2026-10-18.
-// Dates are the Roadtrips package dates. Prices are the lowest published
-// "from" rate, per person, double occupancy, subject to change.
+// Event travel packages shown on /sports (supplier is not named on the page).
+// Source of truth: the supplier's public event pages (url on each row),
+// checked 2026-12-12. Dates are the date range shown at the top of each
+// supplier page. Prices are the lowest published "from" rate, per person,
+// double occupancy, subject to change.
 // Re-verify every row against the source URL before editing prices or dates.
-const checked = '2026-10-18';
+// Rose Bowl row removed Dec 12, 2026 (package starts Dec 30, 2026).
+const checked = '2026-12-12';
 
 module.exports = {
   checked,
-  checkedLabel: 'October 18, 2026',
+  checkedLabel: 'December 12, 2026',
   events: [
-    {
-      id: 'rose-bowl',
-      sport: 'College football',
-      name: 'Rose Bowl',
-      month: 'Dec 30',
-      year: '2026',
-      dates: 'Dec 30, 2026 to Jan 3, 2027',
-      place: 'Pasadena, California',
-      from: '$4,985',
-      fromBasis: 'Westin Pasadena',
-      tickets: 'included',
-      note: 'Game tickets and Tournament of Roses Parade grandstand seats are included.',
-      url: 'https://www.roadtrips.com/football-packages/rose-bowl/',
-    },
     {
       id: 'super-bowl',
       sport: 'Pro football',
@@ -31,7 +19,7 @@ module.exports = {
       year: '2027',
       dates: 'Feb 11 to 15, 2027',
       place: 'SoFi Stadium, Los Angeles',
-      from: '$12,615',
+      from: '$11,615',
       fromBasis: 'starting rate with upper level game tickets',
       tickets: 'included',
       note: 'Game tickets are included. The starting rate is based on upper level seats.',
@@ -48,7 +36,7 @@ module.exports = {
       from: '$3,465',
       fromBasis: 'Hilton Daytona Beach Oceanfront Resort',
       tickets: 'included',
-      note: 'Race tickets and a Fanzone pre-race pass are included.',
+      note: 'Race tickets and a pre-race pass are included. The pre-race pass covers the track before the race, including the start and finish line and the driver introductions. Pit road during the race is limited to VIP pass and credentialed guests.',
       url: 'https://www.roadtrips.com/auto-racing-packages/daytona-500/',
     },
     {
@@ -60,9 +48,9 @@ module.exports = {
       dates: 'Apr 5 to 11, 2027',
       place: 'Augusta, Georgia',
       from: '$7,590',
-      fromBasis: 'one practice round package, Hilton Home2 Suites; one tournament round from $11,080',
+      fromBasis: 'lowest package, Hilton Home2 Suites',
       tickets: 'not-listed',
-      note: 'Practice round packages from $7,590; one tournament round from $11,080. Tickets and badges are not on the Roadtrips inclusion list, and Roadtrips points to masters.com as the official ticket source. Your quote confirms exactly what is included.',
+      note: 'Packages start at $7,590. Tickets and badges are not included. The tournament sells them only through its own ticket office, and travel advisors cannot sell them. Your quote confirms exactly what is included.',
       url: 'https://www.roadtrips.com/professional-golf-packages/masters/',
     },
     {
@@ -71,7 +59,7 @@ module.exports = {
       name: 'Kentucky Derby',
       month: 'Apr 29',
       year: '2027',
-      dates: 'Apr 29 to May 2, 2027',
+      dates: 'Apr 29 to May 1, 2027',
       place: 'Louisville, Kentucky',
       from: '$6,595',
       fromBasis: 'Courtyard by Marriott Louisville Downtown',
@@ -85,7 +73,7 @@ module.exports = {
       name: 'Indy 500',
       month: 'May 28',
       year: '2027',
-      dates: 'May 28 to 31, 2027',
+      dates: 'May 28 to 30, 2027',
       place: 'Indianapolis, Indiana',
       from: '$2,185',
       fromBasis: 'Hyatt Place / Hyatt House Indianapolis Downtown',
@@ -99,7 +87,7 @@ module.exports = {
       name: 'Monaco Grand Prix',
       month: 'Jun 3',
       year: '2027',
-      dates: 'Jun 3 to 7, 2027',
+      dates: 'Jun 3 to 6, 2027',
       place: 'Monte Carlo, Monaco',
       from: '$8,895',
       fromBasis: 'Le Meridien Nice',
@@ -118,7 +106,7 @@ module.exports = {
       from: '$4,125',
       fromBasis: 'Follow Team USA package',
       tickets: 'not-included',
-      note: 'Match tickets are not included in the base packages. Roadtrips builds the trip around the matches you choose.',
+      note: 'Match tickets are not included in the base packages. The trip is built around the matches you choose.',
       url: 'https://www.roadtrips.com/soccer-packages/2027-womens-world-cup/',
     },
     {
@@ -139,9 +127,9 @@ module.exports = {
       id: 'british-open',
       sport: 'Golf',
       name: 'British Open',
-      month: 'Jul 12',
+      month: 'Jul 11',
       year: '2027',
-      dates: 'Jul 12 to 19, 2027',
+      dates: 'Jul 11 to 18, 2027',
       place: 'St Andrews, Scotland',
       from: '$9,935',
       fromBasis: 'Hotel Indigo Dundee',
@@ -153,14 +141,14 @@ module.exports = {
       id: 'ryder-cup',
       sport: 'Golf',
       name: 'Ryder Cup',
-      month: 'Sep 15',
+      month: 'Sep 13',
       year: '2027',
-      dates: 'Sep 15 to 20, 2027',
+      dates: 'Sep 13 to 19, 2027',
       place: 'Adare Manor, Ireland',
       from: '$10,125',
       fromBasis: 'The Great Southern Hotel Killarney, five nights',
       tickets: 'not-listed',
-      note: 'Five Killarney hotel nights. Roadtrips lists official tickets through rydercup.com, so your quote confirms what is included.',
+      note: 'Five hotel nights in Killarney. Official tickets are sold through the event\'s own website, so your quote confirms what is included.',
       url: 'https://www.roadtrips.com/professional-golf-packages/ryder-cup/',
     },
   ],

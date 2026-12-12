@@ -1,31 +1,91 @@
 {% extends "layout/base.njk" %}
 
-{# Planning label override (Chuck, Dec 7, 2026): this page keeps its current footer labels. #}
-{% set footerPlanningLabelResources = "Start Your Escape" %}
-{% set footerPlanningLabelConnect = "Reserve a Planning Call" %}
+{# /sports reframe (Chuck approved Dec 12, 2026). Design reference: the printed
+   race-day program card handed out at the track. Cream stock, plain serif
+   headings, small tabular dates and prices, one plum rule between rows.
+   No eyebrows, chips or numbering. Type-led: no event, course or logo photos.
+   Fee line held off this page until supplier commission terms are confirmed
+   (Chuck, Dec 12, 2026). Data and sources: config/sports-events.js #}
+{% set footerPlanningLabelResources = "Tell me about your trip" %}
+{% set footerPlanningLabelConnect = "Tell me about your trip" %}
 
 {% block content %}
 
-{# /sports: Roadtrips event packages. Data and sources: config/sports-events.js #}
-
 <section class="sports-hero" id="top" aria-labelledby="sports-heading">
   <div class="sports-hero__inner">
-    <p class="section-eyebrow">Sports Event Packages</p>
-    <h1 class="sports-hero__headline" id="sports-heading">Pick the date.<br><em>I'll build the trip around it.</em></h1>
+    <h1 class="sports-hero__headline" id="sports-heading">The event you thought was out of reach is a trip you can plan.</h1>
     <p class="sports-hero__sub">
-      Event travel packages through Roadtrips, a sports travel company in business since 1992. Hotel, event days, and on-site hosts on one itinerary, quoted and booked with me.
+      You have put in the years. Take the time to go to the one you have always wanted to see, because you have earned it. Tell me the event and who is going. I handle the parts that need handling, and you choose.
     </p>
-    <a href="/plan" class="btn btn--gold" data-cta="sports-hero">Request a Quote</a>
+    <div class="sports-hero__booking">
+      <a href="/plan" class="btn btn--gold" data-cta="sports-hero">Tell me about your trip</a>
+      <p class="sports-hero__call">A 30 minute call. No pressure.</p>
+    </div>
   </div>
 </section>
 
-<section class="sports-card" id="calendar" aria-labelledby="calendar-heading">
-  <div class="sports-card__inner">
-    <header class="sports-card__header">
-      <p class="section-eyebrow">The race card</p>
-      <h2 class="sports-card__headline" id="calendar-heading">On the Roadtrips calendar</h2>
+<section class="sports-sec sports-scenes" id="scenes" aria-labelledby="scenes-heading">
+  <div class="sports-sec__inner">
+    <header class="sports-sec__head">
+      <h2 id="scenes-heading">What the day can look like</h2>
+      <p>These are pictures of what a trip can be, not client stories. Tell me which one is closest to the one you want.</p>
+    </header>
+    <ul class="sports-scenes__list">
+      <li class="sports-scene">
+        <p class="sports-scene__lead">The Daytona 500</p>
+        <p class="sports-scene__text">Race morning at Daytona. Before the green flag you are on the track near the start and finish line with your pre-race pass, there for the driver introductions. Your hotel is a few minutes from the speedway and your seats are ones you chose.</p>
+      </li>
+      <li class="sports-scene">
+        <p class="sports-scene__lead">The Masters</p>
+        <p class="sports-scene__text">Masters week in Augusta. You are at the ropes as the players walk by. The hotel, the shuttles to the course and a host on site are already handled. Your tickets come from the tournament itself, and I tell you how that works before you plan around it.</p>
+      </li>
+      <li class="sports-scene">
+        <p class="sports-scene__lead">The Kentucky Derby</p>
+        <p class="sports-scene__text">Derby Saturday in Louisville. Your reserved seat is waiting, and in most categories so is Oaks day on Friday.</p>
+      </li>
+      <li class="sports-scene">
+        <p class="sports-scene__lead">Wimbledon</p>
+        <p class="sports-scene__text">A session on No. 1 Court with a debenture ticket, and two nights in London around it.</p>
+      </li>
+    </ul>
+    <p class="sports-sec__close">Not on this list? Ask me. There are more events than fit here.</p>
+  </div>
+</section>
+
+{# SPARK: Situation, Problem, Action, Result, Key Takeaway #}
+<section class="sports-sec sports-story" id="how-it-works" aria-labelledby="how-heading">
+  <div class="sports-sec__inner sports-story__inner">
+    <h2 class="sports-story__headline" id="how-heading">The ticket is one piece.</h2>
+    <div class="sports-story__text">
+      <p class="sports-story__body">
+        You already know the event. It might be the Daytona 500, the Masters in April, or the Derby on the first Saturday in May.
+      </p>
+      <p class="sports-story__body">
+        The hard part is everything around it. The hotel, the transfers, the seats, and the days before and after all have to line up on the same few dates, in a city everyone else is trying to reach that week.
+      </p>
+      <p class="sports-story__body">
+        I plan these trips with my event travel supplier and handle the back and forth with their specialists. Their packages pair first-class hotels with on-site hosts and pre-travel support, and many include the event tickets. At the Indy 500, race day includes a motorcoach to the speedway with a police escort.
+      </p>
+      <p class="sports-story__body">
+        What I handle: the hotel, the transfers, the timing and the backup plan. What you choose: the event, who comes with you, and which seats are worth it. You make the call.
+      </p>
+      <p class="sports-story__body">
+        You get one written itinerary for the whole trip, with what is and is not included spelled out before you put down a deposit.
+      </p>
+      <p class="sports-story__takeaway">
+        Tell me the event and who is going. I'll line up the hotel, transfers, and seats with you, and you choose what fits.
+      </p>
+      <a href="/plan" class="btn btn--gold" data-cta="sports-story">Tell me about your trip</a>
+    </div>
+  </div>
+</section>
+
+<section class="sports-sec sports-card" id="calendar" aria-labelledby="calendar-heading">
+  <div class="sports-sec__inner">
+    <header class="sports-sec__head">
+      <h2 class="sports-card__headline" id="calendar-heading">The race card</h2>
       <p class="sports-card__note">
-        Dates and starting prices as shown on roadtrips.com, checked {{ sports.checkedLabel }}. Every price is from, per person, double occupancy, and subject to change. Where Roadtrips does not include event tickets, the row says so.
+        Dates and starting prices from my supplier's public pages, checked {{ sports.checkedLabel }}. Every price is from, per person, double occupancy, and subject to change. Where tickets are not included, the row says so.
       </p>
     </header>
 
@@ -37,9 +97,8 @@
           <span class="sports-row__year">{{ ev.year }}</span>
         </div>
         <div class="sports-row__main">
-          <p class="sports-row__sport">{{ ev.sport }}</p>
           <h3 class="sports-row__name">{{ ev.name }}</h3>
-          <p class="sports-row__meta">{{ ev.dates }} &middot; {{ ev.place }}</p>
+          <p class="sports-row__meta">{{ ev.sport }} &middot; {{ ev.dates }} &middot; {{ ev.place }}</p>
           <p class="sports-row__note{% if ev.tickets == 'not-included' %} sports-row__note--flag{% endif %}">{{ ev.note }}</p>
         </div>
         <p class="sports-row__price">
@@ -52,38 +111,20 @@
     </ol>
 
     <div class="sports-card__foot">
-      <a href="/plan" class="btn btn--gold" data-cta="sports-calendar">Request a Quote</a>
-      <p class="sports-card__more">Don't see your event? Roadtrips covers more of the sports calendar than fits here. Ask me.</p>
+      <a href="/plan" class="btn btn--gold" data-cta="sports-calendar">Tell me about your trip</a>
+      <p class="sports-card__more">Don't see your event? There are more on the calendar than fit here. Ask me.</p>
     </div>
   </div>
 </section>
 
-{# SPARK: Situation, Problem, Action, Result, Key Takeaway #}
-<section class="sports-story" id="how-it-works" aria-labelledby="how-heading">
-  <div class="sports-story__inner">
-    <p class="section-eyebrow">How it works</p>
-    <h2 class="sports-story__headline" id="how-heading">The ticket is <em>one piece.</em></h2>
-    <p class="sports-story__body">
-      You already know the event. Maybe it is the Rose Bowl on New Year's Day, or the Derby on the first Saturday in May.
-    </p>
-    <p class="sports-story__body">
-      The hard part is everything around it. The hotel, the transfers, the seats, and the days before and after all have to line up on the same few dates, in a city everyone else is trying to reach that week.
-    </p>
-    <p class="sports-story__body">
-      I quote these trips through Roadtrips and handle the back and forth with their specialists. Their packages pair first-class hotels with on-site hosts and pre-travel support, and many include the event tickets. At the Indy 500, race day includes a motorcoach to the speedway with a police escort.
-    </p>
-    <p class="sports-story__body">
-      You get one written itinerary for the whole trip, with what is and is not included spelled out before you put down a deposit.
-    </p>
-    <p class="sports-story__takeaway">
-      Tell me the event and who is going. I'll line up the hotel, transfers, and seats with you, and you choose what fits.
-    </p>
-    <a href="/plan" class="btn btn--purple" data-cta="sports-story">Request a Quote</a>
-    <p class="sports-story__disclosure">
-      Earned Escape is operated by {{ site.brand.business }} and is an affiliate of {{ site.brand.parentAgency }} through Charles Betancourt, Independent Advisor.
-    </p>
-    <p class="sports-story__fine">
-      Packages are provided by Roadtrips. Event names are used only to describe the events. Earned Escape and Roadtrips are not affiliated with the events, leagues, or venues named on this page. Availability, inclusions, and pricing are confirmed on your quote.
+<section class="sports-sec sports-close" id="talk" aria-labelledby="close-heading">
+  <div class="sports-sec__inner">
+    <h2 id="close-heading">Ready to talk it through?</h2>
+    <p class="sports-close__body">Tell me the event and who is going. We will take 30 minutes, with no pressure, and you will leave knowing what I would handle and what you would choose.</p>
+    <a href="/plan" class="btn btn--gold" data-cta="sports-close">Tell me about your trip</a>
+    <p class="sports-close__disclosure">Trips planned by Chuck Betancourt, Independent Advisor, Earned Escape.</p>
+    <p class="sports-close__fine">
+      Event names, venues and leagues are used only to say which event a trip is for. Earned Escape is not affiliated with, sponsored by or endorsed by any event, league, team, venue, driver or player named on this page. Tickets, hospitality and access come from the event or from my supplier, they differ by trip, and your written quote lists exactly what is included. Some events, including the Masters, sell tickets only through their own ticket office, and I cannot sell them. Availability, inclusions and pricing are confirmed on your quote.
     </p>
   </div>
 </section>
