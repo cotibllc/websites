@@ -159,3 +159,8 @@ test('RC footer address and unsubscribe use #666 or darker, not #777', () => {
     assert.match(html, /font-size: 12px; color: #666/, name);
   }
 });
+
+test('the sitemap and its generator list /guide', () => {
+  assert.match(fs.readFileSync(path.join(__dirname, '../public/sitemap.xml'), 'utf8'), /<loc>https:\/\/earnedescape\.agency\/guide<\/loc>/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../scripts/generate-sitemap.js'), 'utf8'), /loc: '\/guide'/);
+});
