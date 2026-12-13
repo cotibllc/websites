@@ -33,7 +33,10 @@
       "mainEntityOfPage": "https://www.cotib.com/do-the-next-thing/restart",
       "inLanguage": "en-US",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-13",
+      "hasPart": {
+        "@id": "https://www.cotib.com/do-the-next-thing/restart#howto"
+      },
       "author": {
         "@id": "https://www.cotib.com/about#charles"
       },
@@ -90,6 +93,56 @@
           }
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://www.cotib.com/do-the-next-thing/restart#howto",
+      "name": "The 10-minute restart",
+      "description": "These steps are free to use. No signup needed.",
+      "url": "https://www.cotib.com/do-the-next-thing/restart#restart",
+      "inLanguage": "en-US",
+      "isAccessibleForFree": true,
+      "totalTime": "PT10M",
+      "isPartOf": {
+        "@id": "https://www.cotib.com/do-the-next-thing/restart#article"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Pick the thing you stopped."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Paste the line and fill in the brackets."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "If you get more than one move, or anything that needs research first, reply with this: Too big. Smaller. One move, under 10 minutes, no research. Keep saying it until the move is small enough that you'd do it right now."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Start a 10-minute timer."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "text": "Do the one move."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "text": "Stop when the timer ends, even if you want to keep going."
+        }
+      ],
+      "potentialAction": {
+        "@type": "RegisterAction",
+        "name": "Send me the way back in (free)",
+        "target": "https://www.cotib.com/do-the-next-thing#free"
+      }
     },
     {
       "@type": "Person",
@@ -191,17 +244,34 @@
       </div>
     </section>
 
-    <section aria-labelledby="do-title">
+    <section id="restart" aria-labelledby="do-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="do-title">Then do it</h2>
+          <h2 id="do-title">The 10-minute restart</h2>
           <div class="ticks" aria-hidden="true"></div>
         </div>
-        <ol class="steps restart-steps">
-          <li><div>Paste the line and fill in the brackets.</div></li>
-          <li><div>Start a 10-minute timer.</div></li>
-          <li><div>Do the one move.</div></li>
-          <li><div>Stop when the timer ends, even if you want to keep going.</div></li>
+        <p class="restart-free">These steps are free to use. No signup needed.</p>
+        <ol class="restart-steps">
+          <li>
+            <p>Pick the thing you stopped.</p>
+          </li>
+          <li>
+            <p>Paste <a href="#line-title">the line</a> and fill in the brackets.</p>
+          </li>
+          <li>
+            <p>If you get more than one move, or anything that needs research first, reply with this:</p>
+            <p class="step-quote">Too big. Smaller. One move, under 10 minutes, no research.</p>
+            <p>Keep saying it until the move is small enough that you&#39;d do it right now.</p>
+          </li>
+          <li>
+            <p>Start a 10-minute timer.</p>
+          </li>
+          <li>
+            <p>Do the one move.</p>
+          </li>
+          <li>
+            <p>Stop when the timer ends, even if you want to keep going.</p>
+          </li>
         </ol>
         <p class="restart-after">That's day one back. It counts.</p>
       </div>
@@ -265,7 +335,7 @@
         <h2 id="author-title" class="h2-sm">About the author</h2>
         <div class="ticks" aria-hidden="true"></div>
         <p class="author-bio"><strong>Charles Betancourt, 25+ years in IT leadership.</strong> He spent his career leading enterprise technology teams and now runs his own businesses with AI. Do the Next Thing is a COTIB LLC product.</p>
-        <p class="updated">Updated <time datetime="2026-12-11">December 11, 2026</time></p>
+        <p class="updated">Updated <time datetime="2026-12-13">December 13, 2026</time></p>
         <p class="restart-fine"><em>Not medical, mental-health, or financial advice. Not affiliated with or endorsed by OpenAI, Anthropic, or Google.</em></p>
       </div>
     </section>
