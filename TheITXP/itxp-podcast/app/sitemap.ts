@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getEpisodes } from "@/lib/feed";
 
-const BASE = "https://www.theitxp.com";
+const BASE = "https://theitxp.com";
 
 export const revalidate = 900; // 15 min, matches FEED_REVALIDATE_SECONDS in lib/feed.ts
 
