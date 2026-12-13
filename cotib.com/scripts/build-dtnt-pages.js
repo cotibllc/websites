@@ -13,7 +13,8 @@ const { CONSENT_TEXT, MARKETING_CONSENT_TEXT } = require('../lib/dtnt/config');
 // The Person and Organization nodes reuse the data already on the cotib.com
 // homepage and /about. PUBLISHED is the ship date; bump it when the page changes.
 const PUBLISHED = '2026-12-11';
-const PUBLISHED_LABEL = 'December 11, 2026';
+const MODIFIED = '2026-12-13'; // 10-minute restart steps added to /restart
+const MODIFIED_LABEL = 'December 13, 2026';
 const BYLINE = 'By <a href="/about">Charles Betancourt</a>, 25+ years in IT leadership';
 const RESTART_URL = 'https://www.cotib.com/do-the-next-thing/restart';
 const RESTART_DESCRIPTION = "Missed a few days? Don't make up the gap. Paste one line into any AI chat, get one 10-minute move, and you're back in. No streak to lose.";
@@ -44,6 +45,23 @@ const RESTART_FAQ = [
   { q: "What if I don't know what my next step is?", a: "Then this isn't the right tool yet. It assumes you already know the thing you stopped and just haven't gone back to it." },
 ];
 
+// The 10-minute restart. Each step is built from wording Chuck approved Dec 11, 2026; the
+// line and the reply are the exact approved strings (step 2 links to the line instead of repeating it). One list feeds the visible steps and
+// the HowTo markup, so they cannot drift apart.
+const TOO_BIG = 'Too big. Smaller. One move, under 10 minutes, no research.';
+const RESTART_STEPS = [
+  { text: 'Pick the thing you stopped.' },
+  { text: 'Paste the line and fill in the brackets.', link: ['the line', '#line-title'] },
+  { text: 'If you get more than one move, or anything that needs research first, reply with this:', quote: TOO_BIG, after: "Keep saying it until the move is small enough that you'd do it right now." },
+  { text: 'Start a 10-minute timer.' },
+  { text: 'Do the one move.' },
+  { text: 'Stop when the timer ends, even if you want to keep going.' },
+];
+const RESTART_FREE_LINE = 'These steps are free to use. No signup needed.';
+const stepText = (st) => [st.text, st.quote, st.after].filter(Boolean).join(' ');
+const stepLink = (st) => st.link ? esc(st.text).replace(st.link[0], '<a href="' + st.link[1] + '">' + st.link[0] + '</a>') : esc(st.text);
+const stepHtml = (st) => '<li>\n            <p>' + stepLink(st) + '</p>' + (st.quote ? '\n            <p class="step-quote">' + esc(st.quote) + '</p>' : '') + (st.after ? '\n            <p>' + esc(st.after) + '</p>' : '') + '\n          </li>';
+
 // JSON.stringify output is always valid JSON; "<" is escaped so no text can close the script tag.
 const jsonLd = (graph) => `
   <script type="application/ld+json">
@@ -60,7 +78,8 @@ const restartJsonLd = jsonLd([
     mainEntityOfPage: RESTART_URL,
     inLanguage: 'en-US',
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: MODIFIED,
+    hasPart: { '@id': RESTART_URL + '#howto' },
     author: { '@id': PERSON['@id'] },
     publisher: { '@id': ORGANIZATION['@id'] },
     isPartOf: { '@id': 'https://www.cotib.com/do-the-next-thing#webpage' },
@@ -70,6 +89,19 @@ const restartJsonLd = jsonLd([
     '@id': `${RESTART_URL}#faq`,
     url: RESTART_URL,
     mainEntity: RESTART_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@type': 'HowTo',
+    '@id': RESTART_URL + '#howto',
+    name: 'The 10-minute restart',
+    description: RESTART_FREE_LINE,
+    url: RESTART_URL + '#restart',
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
+    totalTime: 'PT10M',
+    isPartOf: { '@id': RESTART_URL + '#article' },
+    step: RESTART_STEPS.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, text: stepText(st) })),
+    potentialAction: { '@type': 'RegisterAction', name: 'Send me the way back in (free)', target: 'https://www.cotib.com/do-the-next-thing#free' },
   },
   PERSON,
   ORGANIZATION,
@@ -436,17 +468,15 @@ const restart = page({
       </div>
     </section>
 
-    <section aria-labelledby="do-title">
+    <section id="restart" aria-labelledby="do-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="do-title">Then do it</h2>
+          <h2 id="do-title">The 10-minute restart</h2>
           <div class="ticks" aria-hidden="true"></div>
         </div>
-        <ol class="steps restart-steps">
-          <li><div>Paste the line and fill in the brackets.</div></li>
-          <li><div>Start a 10-minute timer.</div></li>
-          <li><div>Do the one move.</div></li>
-          <li><div>Stop when the timer ends, even if you want to keep going.</div></li>
+        <p class="restart-free">${esc(RESTART_FREE_LINE)}</p>
+        <ol class="restart-steps">
+          ${RESTART_STEPS.map(stepHtml).join('\n          ')}
         </ol>
         <p class="restart-after">That's day one back. It counts.</p>
       </div>
@@ -494,7 +524,7 @@ ${RESTART_FAQ.map(({ q, a }) => `          <div class="qa-item">
         <h2 id="author-title" class="h2-sm">About the author</h2>
         <div class="ticks" aria-hidden="true"></div>
         <p class="author-bio"><strong>Charles Betancourt, 25+ years in IT leadership.</strong> He spent his career leading enterprise technology teams and now runs his own businesses with AI. Do the Next Thing is a COTIB LLC product.</p>
-        <p class="updated">Updated <time datetime="${PUBLISHED}">${PUBLISHED_LABEL}</time></p>
+        <p class="updated">Updated <time datetime="${MODIFIED}">${MODIFIED_LABEL}</time></p>
         <p class="restart-fine"><em>Not medical, mental-health, or financial advice. Not affiliated with or endorsed by OpenAI, Anthropic, or Google.</em></p>
       </div>
     </section>`,

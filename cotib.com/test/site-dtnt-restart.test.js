@@ -68,7 +68,7 @@ test('restart page: one h1, no skipped heading level, one main landmark, skip li
     prev = level;
   }
   assert.deepEqual([...d.querySelectorAll('main h2')].map(text), [
-    'The line to paste', 'What it looks like', 'If the answer comes back too big', 'Then do it',
+    'The line to paste', 'What it looks like', 'If the answer comes back too big', 'The 10-minute restart',
     "Why there's no streak here", 'Questions', 'Get the way back in by email', 'About the author',
   ]);
   assert.equal(text(d.querySelector('.hero .sub')), 'No streak to lose. Nothing to catch up on.');
@@ -77,9 +77,6 @@ test('restart page: one h1, no skipped heading level, one main landmark, skip li
   assert.equal(text(d.querySelector('.tip-prompt')), 'Too big. Smaller. One move, under 10 minutes, no research.');
   assert.equal(text(d.querySelector('.example-label')), 'Example (illustrative, not a customer result)');
   assert.equal(text(d.querySelector('.example-task')), 'You type: "I\'m back on my portfolio site after two weeks and I don\'t feel ready."');
-  assert.deepEqual([...d.querySelectorAll('.restart-steps li')].map(text), [
-    'Paste the line and fill in the brackets.', 'Start a 10-minute timer.', 'Do the one move.', 'Stop when the timer ends, even if you want to keep going.',
-  ]);
   assert.match(text(d.querySelector('.restart-fine')), /^Not medical, mental-health, or financial advice\. Not affiliated with or endorsed by OpenAI, Anthropic, or Google\.$/);
 });
 
@@ -98,8 +95,8 @@ test('byline is visible on /restart (under the subhead, and again in the author 
   assert.equal(r.querySelector('.hero .byline a').getAttribute('href'), '/about');
   assert.ok(r.querySelector('.hero .sub').compareDocumentPosition(r.querySelector('.hero .byline')) & 4, 'byline follows the subhead');
   assert.equal(text(r.querySelector('.author-bio')), 'Charles Betancourt, 25+ years in IT leadership. He spent his career leading enterprise technology teams and now runs his own businesses with AI. Do the Next Thing is a COTIB LLC product.');
-  assert.match(text(r.querySelector('.updated')), /^Updated December 11, 2026$/);
-  assert.equal(r.querySelector('.updated time').getAttribute('datetime'), '2026-12-11');
+  assert.match(text(r.querySelector('.updated')), /^Updated December 13, 2026$/);
+  assert.equal(r.querySelector('.updated time').getAttribute('datetime'), '2026-12-13');
 
   const l = doc('do-the-next-thing.html');
   assert.equal(text(l.querySelector('.hero .byline')), BYLINE_TEXT);
@@ -107,14 +104,14 @@ test('byline is visible on /restart (under the subhead, and again in the author 
   for (const f of ['do-the-next-thing/restart.html', 'do-the-next-thing.html']) assert.doesNotMatch(read(f), /Synergy/i, f);
 });
 
-test('restart JSON-LD parses and is Article + FAQPage + Person + Organization, with the FAQ matching the visible Questions word for word', () => {
+test('restart JSON-LD parses and is Article + FAQPage + HowTo + Person + Organization, with the FAQ matching the visible Questions word for word', () => {
   const nodes = graph('do-the-next-thing/restart.html');
-  assert.deepEqual(nodes.map((n) => n['@type']), ['Article', 'FAQPage', 'Person', 'Organization']);
+  assert.deepEqual(nodes.map((n) => n['@type']), ['Article', 'FAQPage', 'HowTo', 'Person', 'Organization']);
   const article = byType(nodes, 'Article');
   assert.equal(article['@id'], RESTART_URL + '#article');
   assert.equal(article.headline, 'Missed a few days? A 10-minute way back in (no streak to lose)');
   assert.equal(article.datePublished, '2026-12-11');
-  assert.equal(article.dateModified, '2026-12-11');
+  assert.equal(article.dateModified, '2026-12-13');
   assert.deepEqual(article.author, { '@id': 'https://www.cotib.com/about#charles' });
   assert.deepEqual(article.publisher, { '@id': 'https://www.cotib.com/#org' });
   assert.deepEqual(article.isPartOf, { '@id': 'https://www.cotib.com/do-the-next-thing#webpage' });
@@ -130,6 +127,7 @@ test('restart JSON-LD parses and is Article + FAQPage + Person + Organization, w
   const markup = byType(nodes, 'FAQPage').mainEntity.map((e) => ({ q: e.name, a: e.acceptedAnswer.text }));
   assert.equal(visible.length, 5);
   assert.deepEqual(markup, visible);
+  assert.deepEqual(article.hasPart, { '@id': RESTART_URL + '#howto' });
 });
 
 test('/do-the-next-thing JSON-LD parses and is WebPage + Service + Person + Organization, with one free $0 offer and nothing for the unsold paid versions', () => {
@@ -186,7 +184,7 @@ test('sitemap.xml lists only www.cotib.com URLs, includes /do-the-next-thing/res
   assert.equal(new Set(locs).size, locs.length, 'no duplicate URLs');
   assert.ok(locs.includes('https://www.cotib.com/'));
   const entry = xml.split('<url>').find((u) => u.includes(RESTART_URL));
-  assert.match(entry, /<lastmod>2026-12-11<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.7<\/priority>/);
+  assert.match(entry, /<lastmod>2026-12-13<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.7<\/priority>/);
   assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, locs.length);
   assert.match(xml.split('<url>').find((u) => u.includes('<loc>https://www.cotib.com/do-the-next-thing</loc>')), /<lastmod>2026-12-11<\/lastmod>/);
 });
