@@ -28,7 +28,7 @@ test('/website-privacy answers 200 with its own title and canonical', async () =
   assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /<title>Website privacy \| COTIB LLC<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/cotib\.com\/website-privacy">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.cotib\.com\/website-privacy">/);
   assert.match(html, /<h1[^>]*>Website privacy<\/h1>/);
 });
 

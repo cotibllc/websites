@@ -18,7 +18,7 @@ test('/about head is its own and dash-free', () => {
   const home = head(read('index.html'));
   assert.equal(about.title, 'About Charles Betancourt | COTIB LLC');
   assert.equal(about.ogTitle, about.title);
-  assert.equal(about.ogUrl, 'https://cotib.com/about');
+  assert.equal(about.ogUrl, 'https://www.cotib.com/about');
   for (const k of ['title', 'description', 'ogTitle', 'ogDescription']) {
     assert.notEqual(about[k], home[k], `${k} matches the homepage`);
     assert.doesNotMatch(about[k], /[\u2013\u2014]/, k);

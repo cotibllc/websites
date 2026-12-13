@@ -37,30 +37,6 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.cotib.com/privacy</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://www.cotib.com/eula</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://www.cotib.com/connect</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.cotib.com/disconnect</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://www.cotib.com/do-the-next-thing</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>

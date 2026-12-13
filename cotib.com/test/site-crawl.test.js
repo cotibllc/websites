@@ -43,15 +43,25 @@ function urlPath(file) {
   return rel === '/index' ? '/' : rel;
 }
 
-test('every sitemap URL is a cotib.com page that answers 200', async () => {
+test('every sitemap URL is a www.cotib.com page that answers 200 and excludes noindex pages', async () => {
   const xml = fs.readFileSync(path.join(WWW, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
-  assert.ok(locs.length >= 11, `sitemap has ${locs.length} URLs`);
+  assert.equal(locs.length, 9, `sitemap has ${locs.length} URLs`);
   const bad = [];
   for (const u of locs) {
-    if (!/^(www\.)?cotib\.com$/.test(u.host)) bad.push(`${u.href}: wrong host`);
+    if (u.host !== 'www.cotib.com') bad.push(`${u.href}: wrong host`);
     const r = await get(u.pathname);
     if (r.status !== 200) bad.push(`${u.href}: ${r.status}`);
+    const html = await r.text();
+    if (/name="robots"\s+content="noindex/i.test(html)) bad.push(`${u.href}: noindex page in sitemap`);
+    if (!new RegExp(`<link rel="canonical" href="${u.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`).test(html)) {
+      bad.push(`${u.href}: canonical mismatch`);
+    }
+  }
+  for (const qbo of ['/connect', '/disconnect', '/privacy', '/eula']) {
+    assert.ok(!locs.some((u) => u.pathname === qbo), `${qbo} should stay out of sitemap.xml`);
+    const html = await (await get(qbo)).text();
+    assert.match(html, /<meta name="robots" content="noindex,nofollow">/, `${qbo} robots meta`);
   }
   assert.deepEqual(bad, []);
 });
