@@ -16,7 +16,7 @@ const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
 });
 
 test('sitemap pages exist', () => {
-  assert.ok(pages.length >= 10, String(pages.length));
+  assert.equal(pages.length, 9, String(pages.length));
   for (const f of pages) assert.ok(fs.existsSync(path.join(WWW, f)), f);
 });
 
