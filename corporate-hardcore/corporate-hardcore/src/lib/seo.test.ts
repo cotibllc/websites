@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "fs";
 import path from "path";
-import { BRAND_SUFFIX, DESCRIPTION_LIMIT, TITLE_LIMIT, metaDescription, pageTitle } from "./seo";
+import { BRAND_SUFFIX, DESCRIPTION_LIMIT, TITLE_LIMIT, jargonPageTitle, metaDescription, pageTitle } from "./seo";
 import { getSortedPostsData } from "./blog";
 import { getFieldMemoBody } from "./field-memo-content";
 import { getAllJargonEntriesIncludingScheduled } from "./jargon";
@@ -58,11 +58,27 @@ test("every Field Memo title and meta description fits the limits", async () => 
   }
 });
 
+test("jargonPageTitle includes corporate jargon intent and keeps brand suffix when <= 60 chars", () => {
+  assert.equal(
+    jargonPageTitle("Bandwidth"),
+    "Bandwidth Meaning in Corporate Jargon | Corporate Hardcore",
+  );
+  assert.equal(
+    jargonPageTitle("Calibration"),
+    "Calibration Meaning in Corporate Jargon | Corporate Hardcore",
+  );
+  assert.equal(
+    jargonPageTitle("Growth Opportunity"),
+    "Growth Opportunity Meaning in Corporate Jargon",
+  );
+});
+
 test("every glossary entry, live or scheduled, fits the limits", () => {
   for (const j of getAllJargonEntriesIncludingScheduled()) {
-    const t = `What Does "${j.title}" Mean?${BRAND_SUFFIX}`;
+    const t = jargonPageTitle(j.title);
     const d = metaDescription(j.description);
-    assert.ok(t.length <= TITLE_LIMIT, `${j.slug} title ${t.length}`);
+    assert.ok(t.length <= TITLE_LIMIT, `${j.slug} title ${t.length}: ${t}`);
     assert.ok(d.length > 0 && d.length <= DESCRIPTION_LIMIT, `${j.slug} description ${d.length}`);
+    assert.doesNotMatch(t + d, /[\u2013\u2014]/, j.slug);
   }
 });

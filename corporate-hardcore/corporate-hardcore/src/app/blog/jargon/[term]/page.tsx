@@ -15,15 +15,16 @@ export async function generateStaticParams() {
   return getAllJargonSlugs();
 }
 
-import { metaDescription } from "@/lib/seo";
+import { jargonPageTitle, metaDescription } from "@/lib/seo";
 
 export async function generateMetadata({ params }: Props) {
   const { term } = await params;
   const post = await getJargonData(term);
   if (!post) return { title: "Not Found" };
+  const title = jargonPageTitle(post.title);
   const description = metaDescription(post.description);
   return {
-    title: `What Does "${post.title}" Mean?`,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/blog/jargon/${term}` },
     openGraph: {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `What Does "${post.title}" Mean?`,
+      title,
       description,
       creator: "@corphardcore",
     },

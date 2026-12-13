@@ -41,6 +41,15 @@ export function pageTitle(headline: string, seoTitle?: string): string {
 }
 
 /**
+ * The full <title> for a glossary entry (/blog/jargon/[term]), always 60
+ * characters or fewer, targeting corporate/workplace meaning queries while
+ * keeping " | Corporate Hardcore" whenever it fits.
+ */
+export function jargonPageTitle(term: string): string {
+  return pageTitle(`${term.trim()} Meaning in Corporate Jargon`);
+}
+
+/**
  * A meta description of 160 characters or fewer, cut from the page's own
  * description: whole sentences only, keeping the first and the last (the
  * setup and the punchline), then as many middle sentences, in order, as fit.
