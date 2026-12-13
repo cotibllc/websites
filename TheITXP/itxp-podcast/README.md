@@ -2,7 +2,7 @@
 
 Website for **The IT XP** podcast — honest, unfiltered IT career and technology content for experienced sysadmins, engineers, and IT leaders. Hosted by Chuck Betancourt, 25+ years in the field.
 
-Live at [theitxp.com](https://www.theitxp.com).
+Live at [theitxp.com](https://theitxp.com).
 
 A brand of [COTIB LLC](https://cotib.com).
 

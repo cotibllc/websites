@@ -85,4 +85,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.theitxp.com/sitemap.xml
+Sitemap: https://theitxp.com/sitemap.xml

@@ -50,7 +50,7 @@ export default async function EpisodePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "PodcastEpisode",
     name: episode.title,
-    url: `https://www.theitxp.com/${episode.slug}`,
+    url: `https://theitxp.com/${episode.slug}`,
     datePublished: new Date(episode.pubDate).toISOString(),
     description: episode.description.replace(/<[^>]*>/g, "").slice(0, 300),
     associatedMedia: {
@@ -60,7 +60,7 @@ export default async function EpisodePage({ params }: Props) {
     partOfSeries: {
       "@type": "PodcastSeries",
       name: "The IT XP",
-      url: "https://www.theitxp.com",
+      url: "https://theitxp.com",
     },
     ...(episode.season > 0 && {
       partOfSeason: {

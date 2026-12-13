@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description:
     "A podcast for IT professionals, pulling back the curtain on what it's really like to work in Information Technology.",
-  metadataBase: new URL("https://www.theitxp.com"),
+  metadataBase: new URL("https://theitxp.com"),
   openGraph: {
     siteName: "The IT XP",
     type: "website",

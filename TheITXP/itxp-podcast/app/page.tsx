@@ -16,7 +16,7 @@ const podcastJsonLd = {
   "@context": "https://schema.org",
   "@type": "PodcastSeries",
   name: "The IT XP",
-  url: "https://www.theitxp.com",
+  url: "https://theitxp.com",
   description:
     "A podcast for IT professionals, pulling back the curtain on what it's really like to work in Information Technology.",
   webFeed: "https://theitxp.libsyn.com/rss",
