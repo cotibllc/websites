@@ -115,7 +115,13 @@ test('every rendered consultation link points to /plan', async () => {
   assert.deepEqual(bad, [], `unexpected plan link targets:\n${bad.join('\n')}`);
 });
 
-test('/plan is out of the sitemap and its generator', () => {
+test('/plan is out of the sitemap and its generator, and robots.txt blocks /cdn-cgi/, /api/, and /plan', () => {
   assert.doesNotMatch(read('public/sitemap.xml'), /earnedescape\.agency\/plan</);
   assert.doesNotMatch(read('scripts/generate-sitemap.js'), /loc: '\/plan'/);
+  const robots = read('public/robots.txt');
+  const lastStar = robots.slice(robots.lastIndexOf('User-agent: *'));
+  assert.match(lastStar, /^Disallow: \/cdn-cgi\/$/m);
+  assert.match(lastStar, /^Disallow: \/api\/$/m);
+  assert.match(lastStar, /^Disallow: \/plan$/m);
+  assert.equal(site.brand.cotibUrl, 'https://www.cotib.com');
 });

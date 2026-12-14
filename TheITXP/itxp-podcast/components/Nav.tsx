@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const NAV_LINKS = [
   { href: "/episodes", label: "Episodes" },
-  { href: "https://www.techleadshift.com", label: "Tech Lead Shift" },
+  { href: "https://techleadshift.com", label: "Tech Lead Shift" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
