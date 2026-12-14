@@ -28,3 +28,21 @@ test('every sitemap page fits the title and description limits and has og tags',
   }
   assert.deepEqual(problems, []);
 });
+
+test('Search Console crawler hygiene: /favicon.ico 301s to /favicon.svg, robots.txt blocks /cdn-cgi/ and /api/, and cotib.com links use www', () => {
+  const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  const fav = (vercel.redirects || []).find((r) => r.source === '/favicon.ico');
+  assert.deepEqual(fav, { source: '/favicon.ico', destination: '/favicon.svg', statusCode: 301 });
+  assert.ok(fs.existsSync(path.join(WWW, 'favicon.svg')), 'favicon.svg exists');
+
+  const robots = fs.readFileSync(path.join(WWW, 'robots.txt'), 'utf8');
+  const lastStar = robots.slice(robots.lastIndexOf('User-agent: *'));
+  assert.match(lastStar, /^Disallow: \/cdn-cgi\/$/m);
+  assert.match(lastStar, /^Disallow: \/api\/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/stackapproved\.com\/sitemap\.xml$/m);
+
+  for (const f of pages) {
+    const html = fs.readFileSync(path.join(WWW, f), 'utf8');
+    assert.doesNotMatch(html, /https:\/\/cotib\.com\b/, `${f} links to non-www cotib.com`);
+  }
+});
