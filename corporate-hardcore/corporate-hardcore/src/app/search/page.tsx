@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getSortedPostsData } from "@/lib/blog";
 import { Calendar, SearchX } from "lucide-react";
@@ -6,12 +7,13 @@ export function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string }>;
-}) {
+}): Promise<Metadata> {
   return searchParams.then(({ q }) => ({
     title: q ? `"${q}" | Search` : "Search",
     description: q
       ? `Search results for "${q}" on Corporate Hardcore.`
       : "Search articles on Corporate Hardcore.",
+    robots: { index: false, follow: true },
   }));
 }
 

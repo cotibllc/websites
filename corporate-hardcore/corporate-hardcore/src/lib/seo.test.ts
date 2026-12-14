@@ -2,9 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "fs";
 import path from "path";
+import sitemap from "../app/sitemap";
+import { generateMetadata as searchMetadata } from "../app/search/page";
 import { BRAND_SUFFIX, DESCRIPTION_LIMIT, TITLE_LIMIT, jargonPageTitle, metaDescription, pageTitle } from "./seo";
 import { getSortedPostsData } from "./blog";
-import { getFieldMemoBody } from "./field-memo-content";
+import { getFieldMemoBody, getFieldMemoCanonical } from "./field-memo-content";
 import { getAllJargonEntriesIncludingScheduled } from "./jargon";
 
 test("pageTitle keeps the brand suffix when it fits, drops it when it doesn't", () => {
@@ -81,4 +83,34 @@ test("every glossary entry, live or scheduled, fits the limits", () => {
     assert.ok(d.length > 0 && d.length <= DESCRIPTION_LIMIT, `${j.slug} description ${d.length}`);
     assert.doesNotMatch(t + d, /[\u2013\u2014]/, j.slug);
   }
+});
+
+test("sitemap excludes Field Memos whose canonical overrides /field-memos/<slug> and keeps static pages off dynamic new Date()", () => {
+  assert.equal(getFieldMemoCanonical("growth-paths"), "/blog/growth-paths");
+  assert.equal(getFieldMemoCanonical("direct-report"), undefined);
+
+  const entries = sitemap();
+  const urls = new Set(entries.map((e) => e.url));
+  assert.ok(!urls.has("https://www.corphardcore.com/field-memos/growth-paths"), "canonicalized memo excluded from sitemap");
+  assert.ok(urls.has("https://www.corphardcore.com/blog/growth-paths"), "canonical blog post stays in sitemap");
+  assert.ok(urls.has("https://www.corphardcore.com/field-memos/direct-report"), "self-canonical memo stays in sitemap");
+
+  for (const staticPath of ["/about", "/company", "/contact", "/privacy", "/terms", "/start-here", "/characters", "/merch"]) {
+    const entry = entries.find((e) => e.url === `https://www.corphardcore.com${staticPath}`);
+    assert.ok(entry, staticPath);
+    assert.equal(entry.lastModified, undefined, `${staticPath} should not emit synthetic dynamic lastModified`);
+  }
+});
+
+test("/search metadata carries noindex, follow and robots.txt blocks /cdn-cgi/ and /api/", async () => {
+  const emptySearch = await searchMetadata({ searchParams: Promise.resolve({}) });
+  const querySearch = await searchMetadata({ searchParams: Promise.resolve({ q: "synergy" }) });
+  assert.deepEqual(emptySearch.robots, { index: false, follow: true });
+  assert.deepEqual(querySearch.robots, { index: false, follow: true });
+
+  const robots = fs.readFileSync(path.join(process.cwd(), "public/robots.txt"), "utf8");
+  const lastStar = robots.slice(robots.lastIndexOf("User-agent: *"));
+  assert.match(lastStar, /^Disallow: \/cdn-cgi\/$/m);
+  assert.match(lastStar, /^Disallow: \/api\/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/www\.corphardcore\.com\/sitemap\.xml$/m);
 });

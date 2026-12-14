@@ -21,6 +21,15 @@ export interface FieldMemoBody {
   contentHtml: string;
 }
 
+export function getFieldMemoCanonical(slug: string): string | undefined {
+  const fullPath = path.join(memosDirectory, `${slug}.md`);
+  if (!fs.existsSync(fullPath)) {
+    return undefined;
+  }
+  const { data } = matter(fs.readFileSync(fullPath, "utf8"));
+  return typeof data.canonical === "string" && data.canonical.trim() ? data.canonical.trim() : undefined;
+}
+
 export async function getFieldMemoBody(slug: string): Promise<FieldMemoBody | null> {
   const fullPath = path.join(memosDirectory, `${slug}.md`);
 
