@@ -12,7 +12,8 @@
       "has": [{ "type": "host", "value": "www.stackapproved.com" }],
       "destination": "https://stackapproved.com/:path*",
       "statusCode": 301
-    }
+    },
+    { "source": "/favicon.ico", "destination": "/favicon.svg", "statusCode": 301 }
   ],
   "headers": [
     {

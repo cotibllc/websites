@@ -1,6 +1,13 @@
 const { Resend } = require('resend');
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Built on first send, not at load time. new Resend() throws when
+// RESEND_API_KEY is missing or empty, which would otherwise fail a crawler's
+// GET /api/contact with a 500 instead of a clean 405.
+let resend;
+function resendClient() {
+    if (!resend) resend = new Resend(process.env.RESEND_API_KEY);
+    return resend;
+}
 
 const TO_EMAIL = 'chuck@stackapproved.com';
 const FROM_EMAIL = 'StackApproved <no-reply@stackapproved.com>';
@@ -16,6 +23,10 @@ function escapeHtml(str) {
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'POST') {
+        if (typeof res.setHeader === 'function') {
+            res.setHeader('Allow', 'POST');
+            res.setHeader('Cache-Control', 'no-store');
+        }
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
@@ -95,7 +106,7 @@ module.exports = async function handler(req, res) {
 </html>`;
 
     try {
-        await resend.emails.send({
+        await resendClient().emails.send({
             from: FROM_EMAIL,
             to: TO_EMAIL,
             replyTo: email,
