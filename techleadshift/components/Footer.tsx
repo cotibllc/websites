@@ -34,7 +34,7 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a href="https://www.theitxp.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://theitxp.com" target="_blank" rel="noopener noreferrer">
               theitxp.com
             </a>
           </li>
