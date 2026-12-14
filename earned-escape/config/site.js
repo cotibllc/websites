@@ -29,7 +29,7 @@ module.exports = {
     business: 'COTIB Adventures LLC',
     parentAgency: 'Castle Dreams Travel',
     parentAgencyUrl: 'https://castledreamstravel.com',
-    cotibUrl: 'https://cotib.com',
+    cotibUrl: 'https://www.cotib.com',
     // CAN-SPAM postal address, used in the site footer and every marketing email.
     mailingAddress: '155 Willowbrook Blvd, Ste 110 #8741, Wayne NJ 07470, United States',
   },

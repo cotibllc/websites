@@ -25,4 +25,13 @@ test("metadataBase, sitemap, robots.txt, llms.txt, JSON-LD, and footer use apex 
   ]) {
     assert.doesNotMatch(read(rel), /www\.theitxp\.com/, `${rel} still references www.theitxp.com`);
   }
+
+  for (const rel of ["components/Nav.tsx", "components/Footer.tsx"]) {
+    assert.doesNotMatch(read(rel), /www\.techleadshift\.com/, `${rel} still references www.techleadshift.com`);
+  }
+
+  const robots = read("public/robots.txt");
+  const lastStar = robots.slice(robots.lastIndexOf("User-agent: *"));
+  assert.match(lastStar, /^Disallow: \/cdn-cgi\/$/m);
+  assert.match(lastStar, /^Disallow: \/api\/$/m);
 });
