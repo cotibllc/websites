@@ -1,4 +1,4 @@
-import { getJargonData, getAllJargonSlugs } from "@/lib/jargon";
+import { getJargonData, getAllJargonSlugs, getRelatedJargonEntries } from "@/lib/jargon";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -48,6 +48,7 @@ export default async function JargonPostPage({ params }: Props) {
   const { term } = await params;
   const post = await getJargonData(term);
   if (!post) notFound();
+  const relatedTerms = getRelatedJargonEntries(post.slug);
 
   const schema = {
     "@context": "https://schema.org",
@@ -212,6 +213,29 @@ export default async function JargonPostPage({ params }: Props) {
                 ))}
               </div>
             </div>
+          )}
+
+          {/* Related glossary terms */}
+          {relatedTerms.length > 0 && (
+            <section aria-label="More corporate jargon terms" className="intranet-card mb-4">
+              <div className="intranet-header">More Corporate Jargon Terms</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-px bg-synergy-rule">
+                {relatedTerms.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/blog/jargon/${item.slug}`}
+                    className="block bg-synergy-white px-6 py-4 hover:bg-synergy-gray/60 transition-colors group"
+                  >
+                    <p className="font-sans font-semibold text-sm text-synergy-dark group-hover:text-synergy-navy transition-colors">
+                      {item.title}
+                    </p>
+                    <p className="font-sans text-xs text-synergy-muted mt-1 line-clamp-2 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* Footer */}

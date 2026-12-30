@@ -7,6 +7,7 @@ import {
   getAllJargonEntriesIncludingScheduled,
   getAllJargonSlugs,
   getJargonData,
+  getRelatedJargonEntries,
   getSortedJargonData,
 } from "./jargon";
 
@@ -49,4 +50,37 @@ test("every page that lists or renders entries revalidates on the shared window"
     const src = fs.readFileSync(path.join(process.cwd(), file), "utf8");
     assert.match(src, new RegExp(`^export const revalidate = ${JARGON_REVALIDATE_SECONDS};$`, "m"), file);
   }
+});
+
+test("getRelatedJargonEntries excludes current slug and unpublished scheduled terms", () => {
+  const dec30 = new Date("2026-12-30T15:00:00Z");
+  const related = getRelatedJargonEntries("alignment", dec30).map((m) => m.slug);
+  assert.ok(!related.includes("alignment"));
+  for (const published of [
+    "synergy",
+    "circle-back",
+    "move-the-needle",
+    "bandwidth",
+    "growth-opportunity",
+    "headcount-neutral",
+    "human-in-the-loop",
+  ]) {
+    assert.ok(related.includes(published), `missing published term ${published}`);
+  }
+  for (const future of ["digital-coworker", "required-learning", "ticket-hygiene", "per-my-last-email"]) {
+    assert.ok(!related.includes(future), `leaked future term ${future}`);
+  }
+
+  const nov3 = new Date("2026-11-03T16:00:00Z");
+  assert.deepEqual(
+    getRelatedJargonEntries("synergy", nov3).map((m) => m.slug),
+    ["move-the-needle", "circle-back"],
+  );
+});
+
+test("getRelatedJargonEntries honors optional limit", () => {
+  const dec30 = new Date("2026-12-30T15:00:00Z");
+  const limited = getRelatedJargonEntries("alignment", dec30, 3).map((m) => m.slug);
+  assert.equal(limited.length, 3);
+  assert.ok(!limited.includes("alignment"));
 });
