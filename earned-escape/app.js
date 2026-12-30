@@ -75,8 +75,14 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // Static files
+const downloadsDir = path.join(__dirname, 'public', 'downloads') + path.sep;
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: process.env.NODE_ENV === 'production' ? '1y' : 0,
+  setHeaders(res, filePath) {
+    if (filePath.startsWith(downloadsDir)) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+  },
 }));
 
 app.get(['/linktree', '/linktree/'], (req, res) => {
