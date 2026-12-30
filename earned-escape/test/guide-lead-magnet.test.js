@@ -164,3 +164,36 @@ test('the sitemap and its generator list /guide', () => {
   assert.match(fs.readFileSync(path.join(__dirname, '../public/sitemap.xml'), 'utf8'), /<loc>https:\/\/earnedescape\.agency\/guide<\/loc>/);
   assert.match(fs.readFileSync(path.join(__dirname, '../scripts/generate-sitemap.js'), 'utf8'), /loc: '\/guide'/);
 });
+
+test('initial HTML on /guide and /china does not expose /downloads/ PDF links', async () => {
+  for (const route of ['/guide', '/china']) {
+    const res = await fetch(base + route);
+    assert.equal(res.status, 200, route);
+    const body = await res.text();
+    assert.match(body, /id="guide-pdf-link"/, route);
+    assert.match(body, /data\.pdfPath/, route);
+    assert.doesNotMatch(body, /href="\/downloads\/[^"]+\.pdf"/i, route);
+  }
+});
+
+test('/downloads/* PDFs serve X-Robots-Tag: noindex, nofollow in Express and vercel.json, while robots.txt keeps them crawlable', async () => {
+  for (const pdfPath of [
+    '/downloads/5-mistakes-first-time-cruisers-make.pdf',
+    '/downloads/china-entry-checklist.pdf',
+  ]) {
+    const res = await fetch(base + pdfPath);
+    assert.equal(res.status, 200, pdfPath);
+    assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow', pdfPath);
+  }
+
+  const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel.json'), 'utf8'));
+  const dlRule = vercel.headers.find((h) => h.source === '/downloads/(.*)');
+  assert.ok(dlRule, 'vercel.json missing /downloads/(.*) header rule');
+  assert.ok(
+    dlRule.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'),
+    'vercel.json /downloads/(.*) must set X-Robots-Tag: noindex, nofollow',
+  );
+
+  const robots = fs.readFileSync(path.join(__dirname, '../public/robots.txt'), 'utf8');
+  assert.doesNotMatch(robots, /^Disallow:\s*\/downloads\//m);
+});

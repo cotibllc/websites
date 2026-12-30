@@ -36,7 +36,7 @@ export interface JargonPost {
   contentHtml: string;
 }
 
-type JargonMeta = Omit<JargonPost, "contentHtml">;
+export type JargonMeta = Omit<JargonPost, "contentHtml">;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -74,6 +74,20 @@ export function getAllJargonEntriesIncludingScheduled(): JargonMeta[] {
 /** Published entries only, newest first. Future dated entries never appear. */
 export function getSortedJargonData(now: Date = new Date()): JargonMeta[] {
   return getAllJargonEntriesIncludingScheduled().filter((m) => isPublished(m.date, now));
+}
+
+/**
+ * Other published glossary entries for internal cross-linking on a jargon
+ * page, excluding the current slug. Never includes scheduled (future-dated)
+ * entries. Sorted newest first, matching getSortedJargonData().
+ */
+export function getRelatedJargonEntries(
+  currentSlug: string,
+  now: Date = new Date(),
+  limit?: number,
+): JargonMeta[] {
+  const others = getSortedJargonData(now).filter((m) => m.slug !== currentSlug);
+  return typeof limit === "number" ? others.slice(0, limit) : others;
 }
 
 /**
